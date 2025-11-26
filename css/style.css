@@ -1,0 +1,324 @@
+/* =========================
+   Global Typography & Colors
+   ========================= */
+body, h1, h2, h3, h4, h5, h6,
+.navbar-brand span, .nav-link,
+.btn-primary, .dropdown-item,
+.dropdown-header {
+  font-family: 'Inter', sans-serif;
+}
+body {
+  color: #343a40;
+  line-height: 1.6;
+  padding-top: 0;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  color: #212529;
+}
+.text-primary { color: #0d6efd !important; }
+.text-success { color: #198754 !important; }
+.text-danger { color: #dc3545 !important; }
+.text-info { color: #0dcaf0 !important; }
+.text-warning { color: #ffc107 !important; }
+.text-secondary { color: #6c757d !important; }
+
+/* =========================
+   Section Layouts
+   ========================= */
+section {
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+section:nth-of-type(even) {
+  background: #f8f9fa;
+}
+
+/* =========================
+   Cards
+   ========================= */
+.card {
+  border-radius: .75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,.075);
+  transition: transform .2s ease;
+  border: none;
+}
+.card:hover { transform: translateY(-5px); }
+.card-body { padding: 2rem; }
+.card-title { font-size: 1.25rem; }
+
+/* =========================
+   Navbar
+   ========================= */
+header.navbar {
+  top: 0;
+  width: 100%;
+  z-index: 1020;
+  background: #fff !important;
+  border-bottom: 1px solid #dee2e6;
+  box-shadow: 0 2px 5px rgba(0,0,0,.05);
+}
+.navbar-brand span {
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+}
+.navbar-nav .nav-link {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #495057;
+  transition: color .2s ease;
+}
+.navbar-nav .nav-link:hover,
+.nav-link.active {
+  color: #0d6efd;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.btn-primary {
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: .5rem 1.25rem;
+  border-radius: .5rem;
+}
+
+/* =========================
+   Hero Section
+   ========================= */
+.hero-section {
+  background: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+              url('../assets/images/hero-bg.jpg') center/cover no-repeat;
+  color: #fff;
+  padding-top: 56px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero-section h1 {
+  font-size: 3.5rem;
+  margin-top: 2rem;
+  color: #0d6efd;
+  text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff;
+  font-weight: 900;
+}
+.hero-section .lead {
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+  font-weight: 500;
+}
+
+/* =========================
+   Mega Menu
+   ========================= */
+.mega-menu {
+  width: 100vw;
+  max-width: 1200px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: .5rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+  padding: 1.5rem;
+  margin-top: 0;
+  border: none;
+  background: #fff;
+}
+.dropdown:hover .mega-menu {
+  display: block;
+}
+.dropdown-header {
+  color: #0d6efd;
+  font-weight: 700;
+  font-size: .95rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-bottom: 1px solid rgba(0,0,0,.1);
+  margin-bottom: .5rem;
+}
+.dropdown-item {
+  color: #343a40;
+  font-weight: 400;
+  padding: .5rem 1rem;
+  transition: .2s ease;
+}
+.dropdown-item:hover {
+  background: #e9ecef;
+  color: #0d6efd;
+}
+
+/* =========================
+   Flags & Icons
+   ========================= */
+.language-flag {
+  width: 20px;
+  vertical-align: middle;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 2px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   Accounts Section
+   ========================= */
+#accounts img {
+  border-radius: 1rem;
+  transition: transform .3s ease;
+}
+#accounts img:hover {
+  transform: scale(1.02);
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background: #212529 !important;
+  color: rgba(255,255,255,.7) !important;
+}
+footer h5 {
+  color: #fff;
+  font-weight: 600;
+}
+footer a {
+  color: rgba(255,255,255,.7) !important;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+footer a:hover {
+  color: #fff !important;
+}
+.social-icons a:hover {
+  color: #0d6efd !important;
+}
+
+/* =========================
+   Account Hub Styles
+   ========================= */
+.account-hub-bg { background-color: #f8f9fa; }
+.form-step { display: none; }
+.form-step.active {
+  display: block;
+  animation: fadeIn 0.5s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.account-type-card {
+  cursor: pointer;
+  border: 2px solid #dee2e6;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+.account-type-card:hover {
+  border-color: #0d6efd;
+  box-shadow: 0 0.125rem 0.5rem rgba(13, 110, 253, 0.2);
+}
+.account-type-card.selected {
+  border-color: #0d6efd;
+  background-color: #e9f0f7;
+}
+.progress-bar {
+  transition: width 0.4s ease;
+}
+.form-section-divider {
+  margin: 2rem 0;
+  border-bottom: 1px solid #dee2e6;
+}
+.navbar-logo {
+  max-height: 40px;
+}
+.main-content-hub {
+  padding-top: 100px;
+  padding-bottom: 4rem;
+}
+
+/* =========================
+   Keypad Login Styles
+   ========================= */
+.keypad-btn {
+  font-weight: 600;
+  font-size: 1.1rem;
+  border: 1px solid #ced4da;
+}
+.keypad-btn-action {
+  background-color: #dc3545;
+  color: white;
+  font-weight: 700;
+}
+.keypad-btn-action:hover {
+  background-color: #bb2d3b;
+  color: white;
+}
+.login-btn-tall {
+  background: linear-gradient(to bottom, #28a745, #218838);
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border: none;
+}
+
+/* =========================
+   Dashboard Layout
+   ========================= */
+#wrapper {
+  display: flex;
+}
+#sidebar-wrapper {
+  width: 17rem;
+  min-height: 100vh;
+  transition: margin .25s ease-out;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.15);
+  z-index: 1030;
+}
+#page-content-wrapper {
+  flex-grow: 1;
+  width: 100%;
+  transition: margin .25s ease-out;
+}
+#sidebar-wrapper {
+  margin-left: -17rem;
+}
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: 0;
+}
+#sidebarToggle {
+  display: block;
+}
+@media (min-width: 992px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+  }
+  #page-content-wrapper {
+    min-width: 0;
+    width: calc(100% - 17rem);
+  }
+  #wrapper.toggled #sidebar-wrapper {
+    margin-left: -17rem;
+  }
+  #wrapper.toggled #page-content-wrapper {
+    width: 100%;
+  }
+}
+
+/* =========================
+   Bank Card UI
+   ========================= */
+.bank-card {
+  background: linear-gradient(45deg, #0d6efd, #0d47a1);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  font-family: 'Courier New', Courier, monospace;
+}
+.bank-card-logo {
+  max-height: 30px;
+  opacity: 0.8;
+}
+.card-number span {
+  margin-right: 1.5rem;
+  letter-spacing: 2px;
+}

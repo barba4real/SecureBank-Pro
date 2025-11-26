@@ -1,0 +1,57 @@
+# DEVELOPMENT/TESTING SITE - NO PUBLIC ACCESS
+# This site is under development and testing
+# Banking licenses pending approval
+# NO search engine indexing allowed
+
+User-agent: *
+Disallow: /
+
+# Block all major search engines specifically
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: Slurp
+Disallow: /
+
+User-agent: DuckDuckBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+User-agent: facebookexternalhit
+Disallow: /
+
+User-agent: Twitterbot
+Disallow: /
+
+User-agent: LinkedInBot
+Disallow: /
+
+# Block web crawlers and scrapers
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: Wayback
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# No sitemap provided - site not ready for indexing
+# Crawl-delay: 86400

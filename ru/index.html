@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Secure Online Banking | Частным лицам, Joint & Бизнес Счета</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SecureBank предлагает безопасный онлайн-банкинг для личных, совместных и бизнес-счетов. Управляйте своими деньгами с уверенностью.">
+    <meta name="keywords" content="банкинг, онлайн-банкинг, личный счет, бизнес-счет, совместный счет, SecureBank, финансы">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="../image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="../image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-responsive.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <link rel="stylesheet" href="../css/consent-modal.css">
+    <style>
+        * { outline: none !important; }
+        *:focus { outline: none !important; box-shadow: none !important; }
+        .dropup .dropdown-toggle::after { transform: rotate(180deg); }
+        .dropup .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(0deg); }
+        html { scroll-padding-top: 86px; }
+    </style>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Accessibility: Перейти к основному содержанию link -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-primary text-white px-3 py-2 z-3">Перейти к основному содержанию</a>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top" aria-label="Главная навигация">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/images/logo.png" alt="SecureBank Logo" class="img-fluid me-2" style="max-height: 40px;">
+                <span class="fw-bold fs-4 text-primary">SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarЧастным лицамDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Частным лицам
+                        </a>
+                        <div class="dropdown-menu mega-menu personal-mega-menu" aria-labelledby="navbarЧастным лицамDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Частным лицам banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Управляйте своими деньгами с рекомендованным текущим счетом Which? 2024</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-personal"><i class="bi bi-person-fill me-2"></i> Частным лицам account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-joint"><i class="bi bi-people-fill me-2"></i> Joint account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-student"><i class="bi bi-mortarboard-fill me-2"></i> Student account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-teen"><i class="bi bi-person-standing me-2"></i> Teen account <span class="badge bg-primary ms-2">New</span></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Управлять</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Пространства</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Округления</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Виртуальные карты</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Управлятьr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Подключенные карты</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Отправить деньги за границу</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Заимствовать</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Частным лицам overdraft</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Инструмент проверки права на овердрафт</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Калькулятор стоимости овердрафта</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Сохранить</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Easy Сохранитьr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Fixed Сохранитьr</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Инструменты</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Планировщик бюджета</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Онлайн-банкинг</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Мобильные депозиты чеков</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Больше</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Путешествия без комиссий</a></li>
+                                            <li><a class="dropdown-item" href="about.html#faqs">Комиссии, тарифы и сборы</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Сравнить текущие счета</a></li>
+                                            <li><a class="dropdown-item" href="../secured/ru/account_types.php">Подать заявку на счет</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Изучить все функции</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarБизнесDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Бизнес
+                        </a>
+                        <div class="dropdown-menu mega-menu business-mega-menu" aria-labelledby="navbarБизнесDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Бизнес banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Подайте заявку на бесплатный цифровой банковский счет и присоединитесь к более чем 450 000 российских предприятий</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-business"><i class="bi bi-briefcase-fill me-2"></i> Бизнес account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-corporate"><i class="bi bi-building me-2"></i> Corporate account</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Управлять</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Бизнес Toolkit</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Пространства</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Управлятьr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Массовые платежи</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Отправить деньги за границу</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Заимствовать</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Погашение вашего кредита bounce back</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Платите по мере роста</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Инструменты</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Просмотреть бесплатные бизнес-руководства</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Мобильные депозиты чеков</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Онлайн-банкинг</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Больше</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="about.html#faqs">Бизнес account eligibility</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Сравнить бизнес-счета</a></li>
+                                            <li><a class="dropdown-item" href="../secured/ru/account_types.php">Подать заявку на счет</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Изучить все функции</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarО насDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            О нас
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarО насDropdown">
+                            <li><a class="dropdown-item" href="about.html">О нас</a></li>
+                            <li><a class="dropdown-item" href="about.html#careers">Карьера</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="about.html#faqs">Помощь</a>
+                    </li>
+                    
+
+                    </ul>
+                <div class="d-flex align-items-center">
+                    <a href="../secured/ru/login.php" class="btn btn-outline-primary me-2">Войти</a>
+                    <a href="../secured/ru/account_types.php" class="btn btn-primary">Подать заявку сейчас</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="56" tabindex="-1">
+
+        <section id="home" class="hero-section text-white d-flex align-items-center min-vh-100 py-5">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Ваши Деньги, Ваш Путь. Безопасно.
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            Испытайте действительно гибкий, интуитивный и безопасный онлайн-банкинг, разработанный для современной жизни. Присоединяйтесь к SecureBank сегодня!
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="../secured/ru/account_types.php" class="btn btn-primary btn-lg">Подать Заявку на Счет</a>
+                            <a href="index.html#services" class="btn btn-lg btn-outline-light">Узнать больше</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Наши услуги</h2>
+                    <p class="lead text-muted">Банкинг сделан простым, безопасным и умным.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-exchange text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Беспрепятственные Переводы</h5>
+                                <p class="card-text text-muted">Отправляйте и получайте деньги мгновенно, локально и международно, с низкими комиссиями.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-credit-card-fill text-success fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Умные Расходы</h5>
+                                <p class="card-text text-muted">Отслеживайте свои расходы, устанавливайте бюджеты и получайте аналитику расходов в реальном времени.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-safe-fill text-info fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Безопасные Сбережения</h5>
+                                <p class="card-text text-muted">Приумножайте свои деньги с конкурентными процентными ставками и гибкими вариантами сбережений.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-warning fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Инвестиционные Возможности</h5>
+                                <p class="card-text text-muted">Изучите индивидуальные инвестиционные продукты, которые помогут вам достичь ваших финансовых целей.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-wallet-fill text-danger fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Цифровой Кошелек</h5>
+                                <p class="card-text text-muted">Управляйте всеми своими картами и платежами в одном безопасном, удобном цифровом кошельке.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill text-secondary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Поддержка 24/7</h5>
+                                <p class="card-text text-muted">Наша преданная команда поддержки клиентов всегда готова помочь вам.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="accounts" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Счета, Созданные для Вас</h2>
+                    <p class="lead text-muted">Независимо от того, являетесь ли вы частным лицом, парой или бизнесом, у нас есть идеальный счет.</p>
+                </div>
+                <div id="accounts-personal" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/personal-account.jpg" class="img-fluid rounded shadow-lg" alt="Банкинг Личного Счета" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-fill text-primary me-2"></i> Частным лицам Счета</h3>
+                        <p class="lead text-muted">Управляйте своими повседневными финансами с легкостью.</p>
+                        <p>Наши личные счета предлагают все, что вам нужно для современного банкинга: мгновенные платежи, умные инструменты бюджетирования и конкурентные ставки по сбережениям. Наслаждайтесь банкингом без комиссий и красивым опытом приложения.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Мгновенные Депозиты и Снятия</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Бюджетирование и Аналитика Расходов</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Оплата Счетов и Постоянные Поручения</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Цифровая Поддержка 24/7</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-primary mt-3">Открыть личный счет</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-joint" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/joint-account.jpg" class="img-fluid rounded shadow-lg" alt="Joint Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-people-fill text-primary me-2"></i> Совместные Счета</h3>
+                        <p class="lead text-muted">Делитесь и управляйте финансами вместе беспрепятственно.</p>
+                        <p>Будь то для пар, семей или общих домашних расходов, наши совместные счета облегчают управление деньгами вместе. Наслаждайтесь полной видимостью, общей аналитикой расходов и интегрированным бюджетированием.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Общий Баланс и Транзакции</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Совместные Категории Расходов</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Индивидуальные Дебетовые Карты</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Легкое Разделение Счетов</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-primary mt-3">Открыть совместный счет</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-student" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/student-account.jpg" class="img-fluid rounded shadow-lg" alt="Student Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-mortarboard-fill text-warning me-2"></i> Студенческие Счета</h3>
+                        <p class="lead text-muted">Банкинг, разработанный для вашего образовательного путешествия.</p>
+                        <p>Специальные счета для студентов без ежемесячных комиссий, образовательные ресурсы и функции, помогающие управлять финансами во время учебы. Идеально для университетских и колледжских студентов.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Без Ежемесячных Комиссий за Обслуживание</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Студенческие скидки и преимущества</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Инструменты Финансового Образования</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Поддержка Международных Переводов</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-warning mt-3">Открыть студенческий счет</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-business" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/business-account.jpg" class="img-fluid rounded shadow-lg" alt="Банкинг Бизнес Счета" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-briefcase-fill text-primary me-2"></i> Бизнес Счета</h3>
+                        <p class="lead text-muted">Расширьте возможности своего бизнеса с помощью умных финансовых инструментов.</p>
+                        <p>Разработанные для предпринимателей, фрилансеров и растущих бизнесов, наши бизнес-счета упрощают финансовое управление. Наслаждайтесь легким выставлением счетов, отслеживанием расходов и выделенной бизнес-поддержкой.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Интегрированное Выставление Счетов и Платежи</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Многопользовательский Доступ</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Управление Расходами и Отчетность</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Выделенная бизнес-поддержка</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-primary mt-3">Открыть бизнес-счет</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-corporate" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/corporate-account.jpg" class="img-fluid rounded shadow-lg" alt="Corporate Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-building text-secondary me-2"></i> Корпоративные Счета</h3>
+                        <p class="lead text-muted">Банкинг корпоративного уровня для крупных организаций.</p>
+                        <p>Комплексные банковские решения для корпораций и крупных предприятий. Продвинутое управление казначейством, поддержка мультивалют и выделенные менеджеры по работе с клиентами для сложных финансовых потребностей.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Treasury Управлятьment Решения</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Мультивалютные Операции</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Выделенный Менеджер по Работе с Клиентами</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Продвинутая Отчетность и Аналитика</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-secondary mt-3">Открыть корпоративный счет</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-teen" class="row g-5 align-items-center flex-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/teen-account.jpg" class="img-fluid rounded shadow-lg" alt="Teen Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-standing text-danger me-2"></i> Подростковые Счета</h3>
+                        <p class="lead text-muted">Безопасный банкинг для подростков с родительским надзором.</p>
+                        <p>Специально разработан для подростков 13-17 лет с родительским контролем, лимитами расходов и финансовым образованием. Помогите своему подростку изучить ответственное управление деньгами в безопасной среде.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Родительский Контроль и Мониторинг</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Лимиты Расходов и Уведомления</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Ресурсы Финансового Образования</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Безопасный Онлайн и Мобильный Банкинг</li>
+                        </ul>
+                        <a href="../secured/ru/account_types.php" class="btn btn-danger mt-3">Открыть подростковый счет</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">О нас SecureBank</h2>
+                    <p class="lead text-muted">Ваш надежный партнер в финансовом росте.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="fs-5 text-muted">
+                            В SecureBank мы верим в то, чтобы сделать банкинг простым, прозрачным и доступным для всех. Основанный с видением расширения возможностей частных лиц и бизнесов через инновационные финансовые технологии, мы привержены предоставлению безопасных, эффективных и удобных банковских решений.
+                        </p>
+                        <p class="fs-5 text-muted">
+                            Наша миссия - помочь вам достичь ваших финансовых целей, предлагая персонализированные услуги, конкурентные ставки и беспрепятственный цифровой опыт. Мы регулируемся Центральным банком Нигерии и привержены высочайшим стандартам безопасности и соответствия.
+                        </p>
+                        <a href="about.html" class="btn btn-primary mt-4">Узнать больше о нашей миссии</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="signup-section" class="py-5 text-center text-white bg-primary">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Готовы к Более Умному Банкингу?</h2>
+                <p class="lead mb-5">Присоединяйтесь к тысячам довольных клиентов, которые уже испытывают будущее банкинга.</p>
+                <div class="d-flex justify-content-center flex-wrap">
+                    <a href="../secured/ru/account_types.php" class="btn btn-lg btn-light me-md-3 mb-3 mb-md-0">Получите свой личный счет сейчас</a>
+                    <a href="../secured/ru/account_types.php" class="btn btn-lg btn-outline-light">Открыть бизнес-счет</a>
+                </div>
+            </div>
+        </section>
+        </main>
+    <footer id="contact" class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">SecureBank</h5>
+                    <p>Ваш безопасный и надежный партнер онлайн-банкинга. Банкинг стал легким, везде, в любое время.</p>
+                    
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Быстрые Ссылки</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                        <li><a href="index.html#services" class="text-white-50 text-decoration-none">Услуги</a></li>
+                        <li><a href="index.html#accounts" class="text-white-50 text-decoration-none">Счета</a></li>
+                        <li><a href="index.html#about" class="text-white-50 text-decoration-none">О нас</a></li>
+                        <li><a href="about.html#faqs" class="text-white-50 text-decoration-none">Часто Задаваемые Вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Правовая Информация</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="legal.html#privacy-policy" class="text-white-50 text-decoration-none">Политика конфиденциальности</a></li>
+                        <li><a href="legal.html#terms-conditions" class="text-white-50 text-decoration-none">Условия использования</a></li>
+                        <li><a href="legal.html#security" class="text-white-50 text-decoration-none">Безопасность</a></li>
+                        <li><a href="legal.html#cookie-policy" class="text-white-50 text-decoration-none">Политика Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Свяжитесь с нами</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>10 rue du chapitre, 94370 sucy en brie, France</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@eurosbnks.com" class="text-white-50 text-decoration-none">info@eurosbnks.com</a></li>
+                        <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+33748504539" class="text-white-50 text-decoration-none">+33 748504539</a></li>
+                        <li><a href="about.html#contact-us" class="text-white-50 text-decoration-none"><i class="bi bi-clock-fill me-2"></i>Часы работы</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center pt-3">
+                <a href="#main-content" class="btn btn-link text-white-50 mb-2" aria-label="Наверх">Наверх &uarr;</a>
+                <p class="mb-0">&copy; 2025 SecureBank. Все права защищены. SecureBank является зарегистрированной торговой маркой.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="../js/consent-modal.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+    
+    <script src="../secured/js/floating-language-widget.js"></script>
+</body>
+</html>

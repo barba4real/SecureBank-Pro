@@ -1,0 +1,106 @@
+/* Enhanced validation styles */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.form-control:focus.is-invalid,
+.form-select:focus.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control:focus.is-valid,
+.form-select:focus.is-valid {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+/* Radio button validation */
+input[type="radio"].is-invalid + label {
+    color: #dc3545;
+}
+
+input[type="radio"].is-valid + label {
+    color: #198754;
+}
+
+/* File input validation */
+input[type="file"].is-invalid {
+    border-color: #dc3545 !important;
+    background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+input[type="file"].is-valid {
+    border-color: #198754 !important;
+    background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+/* Consent toggle validation */
+.slide-toggle input.is-invalid + .slider {
+    border: 2px solid #dc3545;
+}
+
+.slide-toggle input.is-valid + .slider {
+    border: 2px solid #198754;
+}
+
+/* Required field asterisk */
+.text-danger {
+    font-weight: bold;
+}
+
+/* Disabled submit button */
+button[type="submit"]:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    pointer-events: none;
+}
+
+/* Slider hover effects */
+.slider:hover {
+    opacity: 0.8;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #198754;
+}
+/* Error Modal Styling - Using consent-modal theme */
+.error-modal-content {
+    background: white;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border-left: 4px solid #007bff;
+}
+
+.error-modal-content .modal-body {
+    background: white;
+    color: #333;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.error-field-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+    margin: 15px 0;
+}
+
+.error-modal-content h5 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.error-modal-content .fa-exclamation-circle {
+    color: #ffc107;
+}

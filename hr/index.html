@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Secure Online Banking | Privatno, Joint & Poslovno Računi</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SecureBank nudi sigurno online bankarstvo za osobne, zajedničke i poslovne račune. Upravljajte svojim novcem s povjerenjem.">
+    <meta name="keywords" content="bankarstvo, online bankarstvo, osobni račun, poslovni račun, zajednički račun, SecureBank, financije">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="../image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="../image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-responsive.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <link rel="stylesheet" href="../css/consent-modal.css">
+    <style>
+        * { outline: none !important; }
+        *:focus { outline: none !important; box-shadow: none !important; }
+        .dropup .dropdown-toggle::after { transform: rotate(180deg); }
+        .dropup .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(0deg); }
+        html { scroll-padding-top: 86px; }
+    </style>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Accessibility: Preskoči na glavni sadržaj link -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-primary text-white px-3 py-2 z-3">Preskoči na glavni sadržaj</a>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top" aria-label="Glavna navigacija">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/images/logo.png" alt="SecureBank Logo" class="img-fluid me-2" style="max-height: 40px;">
+                <span class="fw-bold fs-4 text-primary">SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Prebaci navigaciju">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPrivatnoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Privatno
+                        </a>
+                        <div class="dropdown-menu mega-menu personal-mega-menu" aria-labelledby="navbarPrivatnoDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Privatno banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Ovladajte svojim novcem s Which? Preporučenim Tekućim Računom 2024</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-personal"><i class="bi bi-person-fill me-2"></i> Privatno account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-joint"><i class="bi bi-people-fill me-2"></i> Joint account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-student"><i class="bi bi-mortarboard-fill me-2"></i> Student account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-teen"><i class="bi bi-person-standing me-2"></i> Teen account <span class="badge bg-primary ms-2">New</span></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Upravljaj</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Prostori</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Zaokruživanja</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Virtualne kartice</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Upravljajr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Povezane kartice</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Pošaljite novac u inozemstvo</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Posuditi</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Privatno overdraft</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Alat za provjeru prihvatljivosti prekoračenja</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Kalkulator troškova prekoračenja</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Spremi</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Easy Spremir</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Fixed Spremir</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Alati</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Planer proračuna</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Online bankarstvo</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobilni depoziti čekova</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Više</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Putovanja bez naknada</a></li>
+                                            <li><a class="dropdown-item" href="about.html#faqs">Naknade, stope i troškovi</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Usporedite tekuće račune</a></li>
+                                            <li><a class="dropdown-item" href="../secured/hr/account_types.php">Prijavite se za račun</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Istražite sve značajke</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPoslovnoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Poslovno
+                        </a>
+                        <div class="dropdown-menu mega-menu business-mega-menu" aria-labelledby="navbarPoslovnoDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Poslovno banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Prijavite se za besplatni digitalni bankovni račun i pridružite se preko 450.000 hrvatskih tvrtki</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-business"><i class="bi bi-briefcase-fill me-2"></i> Poslovno account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-corporate"><i class="bi bi-building me-2"></i> Corporate account</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Upravljaj</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Poslovno Toolkit</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Prostori</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Upravljajr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Masovna plaćanja</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Pošaljite novac u inozemstvo</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Posuditi</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Otplata vašeg bounce back kredita</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Platite kako rastete</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Alati</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Pregledajte besplatne poslovne vodiče</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobilni depoziti čekova</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Online bankarstvo</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Više</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="about.html#faqs">Poslovno account eligibility</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Usporedite poslovne račune</a></li>
+                                            <li><a class="dropdown-item" href="../secured/hr/account_types.php">Prijavite se za račun</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Istražite sve značajke</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarO namaDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            O nama
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarO namaDropdown">
+                            <li><a class="dropdown-item" href="about.html">O nama</a></li>
+                            <li><a class="dropdown-item" href="about.html#careers">Karijere</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="about.html#faqs">Pomoć</a>
+                    </li>
+                    
+
+                    </ul>
+                <div class="d-flex align-items-center">
+                    <a href="../secured/hr/login.php" class="btn btn-outline-primary me-2">Prijavi se</a>
+                    <a href="../secured/hr/account_types.php" class="btn btn-primary">Prijavi se sada</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="56" tabindex="-1">
+
+        <section id="home" class="hero-section text-white d-flex align-items-center min-vh-100 py-5">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Vaš Novac, Vaš Način. Sigurno.
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            Doživite stvarno fleksibilno, intuitivno i sigurno online bankarstvo dizajnirano za moderan život. Pridružite se SecureBank danas!
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="../secured/hr/account_types.php" class="btn btn-primary btn-lg">Zatraži Račun</a>
+                            <a href="index.html#services" class="btn btn-lg btn-outline-light">Saznajte više</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Naše usluge</h2>
+                    <p class="lead text-muted">Bankarstvo učinjeno lakim, sigurnim i pametnim.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-exchange text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Besprijekorne Transfere</h5>
+                                <p class="card-text text-muted">Šaljite i primajte novac trenutno, lokalno i međunarodno, s niskim naknadama.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-credit-card-fill text-success fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Pametna Potrošnja</h5>
+                                <p class="card-text text-muted">Pratite svoje troškove, postavite budžete i dobijte uvide u potrošnju u stvarnom vremenu.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-safe-fill text-info fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Sigurne Štednje</h5>
+                                <p class="card-text text-muted">Povećajte svoj novac s konkurentnim kamatnim stopama i fleksibilnim opcijama štednje.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-warning fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Investicijske Mogućnosti</h5>
+                                <p class="card-text text-muted">Istražite prilagođene investicijske proizvode koji će vam pomoći postići financijske ciljeve.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-wallet-fill text-danger fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Digitalni Novčanik</h5>
+                                <p class="card-text text-muted">Upravljajte svim svojim karticama i plaćanjima u jednom sigurnom, praktičnom digitalnom novčaniku.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill text-secondary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Podrška 24/7</h5>
+                                <p class="card-text text-muted">Naš predani tim za podršku korisnicima uvijek je tu da vam pomogne.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="accounts" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Računi Dizajnirani za Vas</h2>
+                    <p class="lead text-muted">Bilo da ste pojedinac, par ili tvrtka, imamo savršen račun.</p>
+                </div>
+                <div id="accounts-personal" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/personal-account.jpg" class="img-fluid rounded shadow-lg" alt="Banking Privatnog Računa" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-fill text-primary me-2"></i> Privatno Računi</h3>
+                        <p class="lead text-muted">Upravljajte svojim svakodnevnim financijama s lakoćom.</p>
+                        <p>Naši osobni računi nude sve što trebate za moderno bankarstvo: trenutna plaćanja, pametne alate za budžetiranje i konkurentne štedne stope. Uživajte u bankarstvu bez naknada i prekrasnom iskustvu aplikacije.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Trenutni Depoziti i Povlačenja</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Budžetiranje i Uvidi u Potrošnju</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Plaćanje Računa i Trajni Nalozi</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 Digitalna Podrška</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-primary mt-3">Otvori Privatni Račun</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-joint" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/joint-account.jpg" class="img-fluid rounded shadow-lg" alt="Joint Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-people-fill text-primary me-2"></i> Zajednički Računi</h3>
+                        <p class="lead text-muted">Dijelite i upravljajte financijama zajedno besprijekorno.</p>
+                        <p>Bilo za parove, obitelji ili zajedničke kućanske troškove, naši zajednički računi olakšavaju upravljanje novcem zajedno. Uživajte u potpunoj vidljivosti, zajedničkim uvidima u potrošnju i integriranom budžetiranju.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Zajedničko Stanje i Transakcije</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Zajedničke Kategorije Potrošnje</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Individualne Debitne Kartice</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Lako Dijeljenje Računa</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-primary mt-3">Otvori Zajednički Račun</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-student" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/student-account.jpg" class="img-fluid rounded shadow-lg" alt="Student Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-mortarboard-fill text-warning me-2"></i> Studentski Računi</h3>
+                        <p class="lead text-muted">Bankarstvo dizajnirano za vaše obrazovno putovanje.</p>
+                        <p>Posebni računi za studente bez mjesečnih naknada, obrazovni resursi i značajke koje vam pomažu upravljati financijama tijekom studiranja. Savršeno za sveučilišne i fakultetske studente.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Bez Mjesečnih Naknada za Održavanje</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Studentski popusti i prednosti</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Alati za Financijsko Obrazovanje</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Podrška za Međunarodne Transfere</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-warning mt-3">Otvori Studentski Račun</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-business" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/business-account.jpg" class="img-fluid rounded shadow-lg" alt="Poslovno Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-briefcase-fill text-primary me-2"></i> Poslovno Računi</h3>
+                        <p class="lead text-muted">Osnažite svoju tvrtku pametnim financijskim alatima.</p>
+                        <p>Dizajnirani za poduzetnike, freelancere i rastuće tvrtke, naši poslovni računi pojednostavljuju financijsko upravljanje. Uživajte u lakom fakturiranju, praćenju troškova i predanoj poslovnoj podršci.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Integrirano Fakturiranje i Plaćanja</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Pristup Više Korisnika</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Upravljanje Troškovima i Izvještavanje</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Posvećena poslovna podrška</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-primary mt-3">Otvori Poslovni Račun</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-corporate" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/corporate-account.jpg" class="img-fluid rounded shadow-lg" alt="Corporate Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-building text-secondary me-2"></i> Korporativni Računi</h3>
+                        <p class="lead text-muted">Bankarstvo razine poduzeća za velike organizacije.</p>
+                        <p>Sveobuhvatna bankarska rješenja za korporacije i velika poduzeća. Napredno upravljanje riznicom, podrška za više valuta i predani upravitelji odnosa za složene financijske potrebe.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Treasury Upravljajment Rješenja</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Operacije s Više Valuta</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Predani Upravitelj Odnosa</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Napredno Izvještavanje i Analitika</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-secondary mt-3">Otvori Korporativni Račun</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-teen" class="row g-5 align-items-center flex-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/teen-account.jpg" class="img-fluid rounded shadow-lg" alt="Teen Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-standing text-danger me-2"></i> Tinejdžerski Računi</h3>
+                        <p class="lead text-muted">Sigurno bankarstvo za tinejdžere s roditeljskim nadzorom.</p>
+                        <p>Posebno dizajniran za tinejdžere u dobi od 13-17 godina s roditeljskim kontrolama, ograničenjima potrošnje i financijskim obrazovanjem. Pomozite svojem tinejdžeru naučiti odgovorno upravljanje novcem u sigurnom okruženju.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Roditeljske Kontrole i Nadzor</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Ograničenja Potrošnje i Upozorenja</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Resursi za Financijsko Obrazovanje</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Sigurno Online i Mobilno Bankarstvo</li>
+                        </ul>
+                        <a href="../secured/hr/account_types.php" class="btn btn-danger mt-3">Otvori Tinejdžerski Račun</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">O nama SecureBank</h2>
+                    <p class="lead text-muted">Vaš pouzdani partner u financijskom rastu.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="fs-5 text-muted">
+                            U SecureBank vjerujemo u činjenje bankarstva jednostavnim, transparentnim i dostupnim svima. Osnovani s vizijom osnaživanja pojedinaca i tvrtki kroz inovativnu financijsku tehnologiju, predani smo pružanju sigurnih, učinkovitih i korisno prijateljskih bankarskih rješenja.
+                        </p>
+                        <p class="fs-5 text-muted">
+                            Naša misija je pomoći vam postići financijske ciljeve nudeći personalizirane usluge, konkurentne stope i besprijekorno digitalno iskustvo. Regulirani smo od strane Središnje banke Nigerije i predani smo najvišim standardima sigurnosti i usklađenosti.
+                        </p>
+                        <a href="about.html" class="btn btn-primary mt-4">Saznajte više o našoj misiji</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="signup-section" class="py-5 text-center text-white bg-primary">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Spremni za Pametnije Bankarstvo?</h2>
+                <p class="lead mb-5">Pridružite se tisućama sretnih korisnika koji već doživljavaju budućnost bankarstva.</p>
+                <div class="d-flex justify-content-center flex-wrap">
+                    <a href="../secured/hr/account_types.php" class="btn btn-lg btn-light me-md-3 mb-3 mb-md-0">Nabavite Svoj Privatni Račun Sada</a>
+                    <a href="../secured/hr/account_types.php" class="btn btn-lg btn-outline-light">Otvori Poslovni Račun</a>
+                </div>
+            </div>
+        </section>
+        </main>
+    <footer id="contact" class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">SecureBank</h5>
+                    <p>Vaš siguran i pouzdan partner za online bankarstvo. Bankarstvo učinjeno lakim, bilo gdje, bilo kada.</p>
+                    
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Brze Veze</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Početna</a></li>
+                        <li><a href="index.html#services" class="text-white-50 text-decoration-none">Usluge</a></li>
+                        <li><a href="index.html#accounts" class="text-white-50 text-decoration-none">Računi</a></li>
+                        <li><a href="index.html#about" class="text-white-50 text-decoration-none">O nama</a></li>
+                        <li><a href="about.html#faqs" class="text-white-50 text-decoration-none">Često Postavljana Pitanja</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Pravno</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="legal.html#privacy-policy" class="text-white-50 text-decoration-none">Pravila privatnosti</a></li>
+                        <li><a href="legal.html#terms-conditions" class="text-white-50 text-decoration-none">Uvjeti i odredbe</a></li>
+                        <li><a href="legal.html#security" class="text-white-50 text-decoration-none">Sigurnost</a></li>
+                        <li><a href="legal.html#cookie-policy" class="text-white-50 text-decoration-none">Pravila o Kolačićima</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Kontaktirajte nas</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>10 rue du chapitre, 94370 sucy en brie, France</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@eurosbnks.com" class="text-white-50 text-decoration-none">info@eurosbnks.com</a></li>
+                        <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+33748504539" class="text-white-50 text-decoration-none">+33 748504539</a></li>
+                        <li><a href="about.html#contact-us" class="text-white-50 text-decoration-none"><i class="bi bi-clock-fill me-2"></i>Radno vrijeme</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center pt-3">
+                <a href="#main-content" class="btn btn-link text-white-50 mb-2" aria-label="Povratak na vrh">Povratak na vrh &uarr;</a>
+                <p class="mb-0">&copy; 2025 SecureBank. Sva prava pridržana. SecureBank je registrirana trgovačka marka.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="../js/consent-modal.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+    
+    <script src="../secured/js/floating-language-widget.js"></script>
+</body>
+</html>

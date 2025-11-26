@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Secure Online Banking | Personal, Joint & Business Accounts</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SecureBank offers secure online banking for personal, joint, and business accounts. Manage your money with confidence.">
+    <meta name="keywords" content="banking, online banking, personal account, business account, joint account, SecureBank, finance">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="../image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="../image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-responsive.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <link rel="stylesheet" href="../css/consent-modal.css">
+    <style>
+        * { outline: none !important; }
+        *:focus { outline: none !important; box-shadow: none !important; }
+        .dropup .dropdown-toggle::after { transform: rotate(180deg); }
+        .dropup .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(0deg); }
+        html { scroll-padding-top: 86px; }
+    </style>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Accessibility: Skip to main content link -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-primary text-white px-3 py-2 z-3">Skip to main content</a>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/images/logo.png" alt="SecureBank Logo" class="img-fluid me-2" style="max-height: 40px;">
+                <span class="fw-bold fs-4 text-primary">SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPersonalDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Personal
+                        </a>
+                        <div class="dropdown-menu mega-menu personal-mega-menu" aria-labelledby="navbarPersonalDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Personal banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Master your money with the Which? Recommended Current Account 2024</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-personal"><i class="bi bi-person-fill me-2"></i> Personal account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-joint"><i class="bi bi-people-fill me-2"></i> Joint account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-student"><i class="bi bi-mortarboard-fill me-2"></i> Student account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-teen"><i class="bi bi-person-standing me-2"></i> Teen account <span class="badge bg-primary ms-2">New</span></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Manage</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Spaces</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Round Ups</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Virtual cards</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Manager</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Connected cards</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Send money abroad</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Borrow</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Personal overdraft</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Overdraft eligibility tool</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Overdraft cost calculator</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Save</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Easy Saver</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Fixed Saver</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Tools</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Budget planner</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Online banking</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobile cheque deposits</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">More</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">No fees travel</a></li>
+                                            <li><a class="dropdown-item" href="about.html#faqs">Fees, rates and charges</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Compare current accounts</a></li>
+                                            <li><a class="dropdown-item" href="../secured/en/account_types.php">Apply for an account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Explore all features</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarBusinessDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Business
+                        </a>
+                        <div class="dropdown-menu mega-menu business-mega-menu" aria-labelledby="navbarBusinessDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Business banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Apply for a free digital bank account, and join over 450,000 UK businesses</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-business"><i class="bi bi-briefcase-fill me-2"></i> Business account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-corporate"><i class="bi bi-building me-2"></i> Corporate account</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Manage</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Business Toolkit</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Spaces</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Manager</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bulk Payments</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Send money abroad</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Borrow</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Repaying your bounce back loan</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Pay as you grow</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Tools</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Browse free business guides</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobile cheque deposits</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Online banking</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">More</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="about.html#faqs">Business account eligibility</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Compare business accounts</a></li>
+                                            <li><a class="dropdown-item" href="../secured/en/account_types.php">Apply for an account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Explore all features</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarAboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarAboutDropdown">
+                            <li><a class="dropdown-item" href="about.html">About us</a></li>
+                            <li><a class="dropdown-item" href="about.html#careers">Careers</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="about.html#faqs">Help</a>
+                    </li>
+                    
+
+                    </ul>
+                <div class="d-flex align-items-center">
+                    <a href="../secured/en/login.php" class="btn btn-outline-primary me-2">Log In</a>
+                    <a href="../secured/en/account_types.php" class="btn btn-primary">Apply now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="56" tabindex="-1">
+
+        <section id="home" class="hero-section text-white d-flex align-items-center min-vh-100 py-5">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Your Money, Your Way. Securely.
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            Experience truly flexible, intuitive, and secure online banking designed for modern life. Join SecureBank today!
+                        </p>
+                        <a href="../secured/en/account_types.php" class="btn btn-primary btn-lg me-2">Apply for an Account</a>
+                        <a href="index.html#services" class="btn btn-lg btn-outline-light">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Our Services</h2>
+                    <p class="lead text-muted">Banking made easy, secure, and smart.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-exchange text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Seamless Transfers</h5>
+                                <p class="card-text text-muted">Send and receive money instantly, locally and internationally, with low fees.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-credit-card-fill text-success fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Smart Spending</h5>
+                                <p class="card-text text-muted">Track your expenses, set budgets, and get real-time spending insights.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-safe-fill text-info fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Secure Savings</h5>
+                                <p class="card-text text-muted">Grow your money with competitive interest rates and flexible saving options.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-warning fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Investment Opportunities</h5>
+                                <p class="card-text text-muted">Explore tailored investment products to help you achieve your financial goals.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-wallet-fill text-danger fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Digital Wallet</h5>
+                                <p class="card-text text-muted">Manage all your cards and payments in one secure, convenient digital wallet.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill text-secondary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">24/7 Support</h5>
+                                <p class="card-text text-muted">Our dedicated customer support team is always here to help you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="accounts" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Accounts Designed for You</h2>
+                    <p class="lead text-muted">Whether you're an individual, a couple, or a business, we have the perfect account.</p>
+                </div>
+                <div id="accounts-personal" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/personal-account.jpg" class="img-fluid rounded shadow-lg" alt="Personal Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-fill text-primary me-2"></i> Personal Accounts</h3>
+                        <p class="lead text-muted">Manage your everyday finances with ease.</p>
+                        <p>Our personal accounts offer everything you need for modern banking: instant payments, smart budgeting tools, and competitive savings rates. Enjoy fee-free banking and a beautiful app experience.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Instant Deposits & Withdrawals</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Budgeting & Spending Insights</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Bill Pay & Standing Orders</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 Digital Support</li>
+                        </ul>
+                        <a href="../secured/en/personal_questionnaire.php class="btn btn-primary mt-3">Open a Personal Account</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-joint" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/joint-account.jpg" class="img-fluid rounded shadow-lg" alt="Joint Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-people-fill text-primary me-2"></i> Joint Accounts</h3>
+                        <p class="lead text-muted">Share and manage finances together seamlessly.</p>
+                        <p>Whether for couples, families, or shared household expenses, our joint accounts make it easy to manage money together. Enjoy full visibility, shared spending insights, and integrated budgeting.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Shared Balance & Transactions</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Joint Spending Categories</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Individual Debit Cards</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Easy Bill Sharing</li>
+                        </ul>
+                        <a href="../secured/en/account_types.php" class="btn btn-primary mt-3">Open a Joint Account</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-student" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/student-account.jpg" class="img-fluid rounded shadow-lg" alt="Student Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-mortarboard-fill text-warning me-2"></i> Student Accounts</h3>
+                        <p class="lead text-muted">Banking designed for your educational journey.</p>
+                        <p>Special accounts for students with no monthly fees, educational resources, and features to help you manage your finances while studying. Perfect for university and college students.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> No Monthly Maintenance Fees</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Student Discounts & Benefits</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Financial Education Tools</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> International Transfer Support</li>
+                        </ul>
+                        <a href="../secured/en/account_types.php" class="btn btn-warning mt-3">Open a Student Account</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-business" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/business-account.jpg" class="img-fluid rounded shadow-lg" alt="Business Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-briefcase-fill text-primary me-2"></i> Business Accounts</h3>
+                        <p class="lead text-muted">Empower your business with smart financial tools.</p>
+                        <p>Designed for entrepreneurs, freelancers, and growing businesses, our business accounts simplify financial management. Enjoy easy invoicing, expense tracking, and dedicated business support.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Integrated Invoicing & Payments</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Multi-User Access</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Expense Management & Reporting</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dedicated Business Support</li>
+                        </ul>
+                        <a href="../secured/en/account_types.php" class="btn btn-primary mt-3">Open a Business Account</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-corporate" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/corporate-account.jpg" class="img-fluid rounded shadow-lg" alt="Corporate Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-building text-secondary me-2"></i> Corporate Accounts</h3>
+                        <p class="lead text-muted">Enterprise-grade banking for large organizations.</p>
+                        <p>Comprehensive banking solutions for corporations and large enterprises. Advanced treasury management, multi-currency support, and dedicated relationship managers for complex financial needs.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Treasury Management Solutions</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Multi-Currency Operations</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dedicated Relationship Manager</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Advanced Reporting & Analytics</li>
+                        </ul>
+                        <a href="../secured/en/account_types.php" class="btn btn-secondary mt-3">Open a Corporate Account</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-teen" class="row g-5 align-items-center flex-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/teen-account.jpg" class="img-fluid rounded shadow-lg" alt="Teen Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-standing text-danger me-2"></i> Teen Accounts</h3>
+                        <p class="lead text-muted">Safe banking for teenagers with parental oversight.</p>
+                        <p>Specially designed for teens aged 13-17 with parental controls, spending limits, and financial education. Help your teenager learn responsible money management in a safe environment.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Parental Controls & Monitoring</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Spending Limits & Alerts</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Financial Education Resources</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Safe Online & Mobile Banking</li>
+                        </ul>
+                        <a href="../secured/en/account_types.php" class="btn btn-danger mt-3">Open a Teen Account</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">About SecureBank</h2>
+                    <p class="lead text-muted">Your trusted partner in financial growth.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="fs-5 text-muted">
+                            At SecureBank, we believe in making banking simple, transparent, and accessible to everyone. Founded with the vision of empowering individuals and businesses through innovative financial technology, we are committed to providing secure, efficient, and user-friendly banking solutions.
+                        </p>
+                        <p class="fs-5 text-muted">
+                            Our mission is to help you achieve your financial goals by offering personalized services, competitive rates, and a seamless digital experience. We are regulated by the Central Bank of Nigeria and committed to the highest standards of security and compliance.
+                        </p>
+                        <a href="about.html" class="btn btn-primary mt-4">Learn More About Our Mission</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="signup-section" class="py-5 text-center text-white bg-primary">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Ready to Bank Smarter?</h2>
+                <p class="lead mb-5">Join thousands of happy customers who are already experiencing the future of banking.</p>
+                <div class="d-flex justify-content-center flex-wrap">
+                    <a href="../secured/en/account_types.php" class="btn btn-lg btn-light me-md-3 mb-3 mb-md-0">Get Your Personal Account Now</a>
+                    <a href="../secured/en/account_types.php" class="btn btn-lg btn-outline-light">Open a Business Account</a>
+                </div>
+            </div>
+        </section>
+        </main>
+    <footer id="contact" class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">SecureBank</h5>
+                    <p>Your secure and reliable online banking partner. Banking made easy, anywhere, anytime.</p>
+                    
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="index.html#services" class="text-white-50 text-decoration-none">Services</a></li>
+                        <li><a href="index.html#accounts" class="text-white-50 text-decoration-none">Accounts</a></li>
+                        <li><a href="index.html#about" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="about.html#faqs" class="text-white-50 text-decoration-none">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="legal.html#privacy-policy" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="legal.html#terms-conditions" class="text-white-50 text-decoration-none">Terms & Conditions</a></li>
+                        <li><a href="legal.html#security" class="text-white-50 text-decoration-none">Security</a></li>
+                        <li><a href="legal.html#cookie-policy" class="text-white-50 text-decoration-none">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>10 rue du chapitre, 94370 sucy en brie, France</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@eurosbnks.com" class="text-white-50 text-decoration-none">info@eurosbnks.com</a></li>
+                        <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+33748504539" class="text-white-50 text-decoration-none">+33 748504539</a></li>
+                        <li><a href="about.html#contact-us" class="text-white-50 text-decoration-none"><i class="bi bi-clock-fill me-2"></i>Business Hours</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center pt-3">
+                <a href="#main-content" class="btn btn-link text-white-50 mb-2" aria-label="Back to top">Back to top &uarr;</a>
+                <p class="mb-0">&copy; 2025 SecureBank. All rights reserved. SecureBank is a registered trademark.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Language Widget -->
+    
+    
+    <script src="../js/consent-modal.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+    
+    <script src="../secured/js/floating-language-widget.js"></script>
+</body>
+</html>

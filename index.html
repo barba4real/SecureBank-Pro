@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Redirecting...</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="stylesheet" href="css/consent-modal.css">
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f8f9fa; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .lang-select { display: inline-block; margin: 10px; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        .lang-select:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🏦 SecureBank</h1>
+    <div class="loader"></div>
+    <p>Detecting your language...</p>
+    
+    <div id="manual-select" style="display: none;">
+        <h3>Select Your Language:</h3>
+        <a href="en/index.html" class="lang-select">🇬🇧 English</a>
+        <a href="fr/index.html" class="lang-select">🇫🇷 Français</a>
+        <a href="de/index.html" class="lang-select">🇩🇪 Deutsch</a>
+        <a href="es/index.html" class="lang-select">🇪🇸 Español</a>
+        <a href="it/index.html" class="lang-select">🇮🇹 Italiano</a>
+        <a href="pt/index.html" class="lang-select">🇵🇹 Português</a>
+        <a href="nl/index.html" class="lang-select">🇳🇱 Nederlands</a>
+        <a href="pl/index.html" class="lang-select">🇵🇱 Polski</a>
+        <a href="ru/index.html" class="lang-select">🇷🇺 Русский</a>
+        <a href="sv/index.html" class="lang-select">🇸🇪 Svenska</a>
+        <a href="el/index.html" class="lang-select">🇬🇷 Ελληνικά</a>
+        <a href="tr/index.html" class="lang-select">🇹🇷 Türkçe</a>
+        <a href="hr/index.html" class="lang-select">🇭🇷 Hrvatski</a>
+    </div>
+
+    <script src="js/consent-modal.js"></script>
+    <script>
+        // Language detection and redirect
+        function detectLanguage() {
+            let userLang = 'en';
+            
+            if (navigator.language) {
+                const lang = navigator.language.toLowerCase();
+                const langMap = {
+                    'fr': 'fr', 'fr-fr': 'fr', 'fr-ca': 'fr',
+                    'de': 'de', 'de-de': 'de', 'de-at': 'de', 'de-ch': 'de',
+                    'es': 'es', 'es-es': 'es', 'es-mx': 'es',
+                    'it': 'it', 'it-it': 'it',
+                    'pt': 'pt', 'pt-pt': 'pt', 'pt-br': 'pt',
+                    'nl': 'nl', 'nl-nl': 'nl', 'nl-be': 'nl',
+                    'pl': 'pl', 'pl-pl': 'pl',
+                    'ru': 'ru', 'ru-ru': 'ru',
+                    'sv': 'sv', 'sv-se': 'sv',
+                    'el': 'el', 'el-gr': 'el',
+                    'tr': 'tr', 'tr-tr': 'tr',
+                    'hr': 'hr', 'hr-hr': 'hr'
+                };
+                
+                userLang = langMap[lang] || langMap[lang.substr(0, 2)] || 'en';
+            }
+            
+            // Set cookie and redirect
+            document.cookie = `preferred_language=${userLang}; path=/; max-age=2592000`;
+            window.location.href = `${userLang}/index.html`;
+        }
+        
+        // Auto-redirect after 2 seconds, or show manual selection
+        setTimeout(() => {
+            detectLanguage();
+        }, 2000);
+        
+        // Show manual selection after 5 seconds if auto-redirect fails
+        setTimeout(() => {
+            document.getElementById('manual-select').style.display = 'block';
+            document.querySelector('.loader').style.display = 'none';
+            document.querySelector('p').textContent = 'Please select your language:';
+        }, 5000);
+    </script>
+</body>
+</html>

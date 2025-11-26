@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Error handling
+php_flag display_errors Off
+php_flag log_errors On
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+
+# File access restrictions
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "debug.php">
+    Order allow,deny
+    Allow from all
+</Files>

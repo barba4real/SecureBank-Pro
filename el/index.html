@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Secure Online Banking | Προσωπικά, Joint & Επιχειρήσεις Λογαριασμοί</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Η SecureBank προσφέρει ασφαλή διαδικτυακή τραπεζική για προσωπικούς, κοινούς και επιχειρηματικούς λογαριασμούς. Διαχειριστείτε τα χρήματά σας με εμπιστοσύνη.">
+    <meta name="keywords" content="τραπεζική, διαδικτυακή τραπεζική, προσωπικός λογαριασμός, επιχειρηματικός λογαριασμός, κοινός λογαριασμός, SecureBank, χρηματοοικονομικά">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="../image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="../image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-responsive.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <link rel="stylesheet" href="../css/consent-modal.css">
+    <style>
+        * { outline: none !important; }
+        *:focus { outline: none !important; box-shadow: none !important; }
+        .dropup .dropdown-toggle::after { transform: rotate(180deg); }
+        .dropup .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(0deg); }
+        html { scroll-padding-top: 86px; }
+    </style>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Accessibility: Μετάβαση στο κύριο περιεχόμενο link -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-primary text-white px-3 py-2 z-3">Μετάβαση στο κύριο περιεχόμενο</a>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top" aria-label="Κύρια Πλοήγηση">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/images/logo.png" alt="SecureBank Logo" class="img-fluid me-2" style="max-height: 40px;">
+                <span class="fw-bold fs-4 text-primary">SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Εναλλαγή πλοήγησης">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarΠροσωπικάDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Προσωπικά
+                        </a>
+                        <div class="dropdown-menu mega-menu personal-mega-menu" aria-labelledby="navbarΠροσωπικάDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Προσωπικά banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Κυριαρχήστε στα χρήματά σας με τον Which? Συνιστώμενο Τρέχοντα Λογαριασμό 2024</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-personal"><i class="bi bi-person-fill me-2"></i> Προσωπικά account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-joint"><i class="bi bi-people-fill me-2"></i> Joint account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-student"><i class="bi bi-mortarboard-fill me-2"></i> Student account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-teen"><i class="bi bi-person-standing me-2"></i> Teen account <span class="badge bg-primary ms-2">New</span></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Διαχείριση</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Χώροι</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Στρογγυλοποιήσεις</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Εικονικές κάρτες</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Διαχείρισηr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Συνδεδεμένες κάρτες</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Στείλτε χρήματα στο εξωτερικό</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Δανεισμός</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Προσωπικά overdraft</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Εργαλείο επιλεξιμότητας υπερανάληψης</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Υπολογιστής κόστους υπερανάληψης</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Αποθήκευση</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Easy Αποθήκευσηr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Fixed Αποθήκευσηr</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Εργαλεία</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Σχεδιαστής προϋπολογισμού</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Διαδικτυακή τραπεζική</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Κινητές καταθέσεις επιταγών</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Περισσότερα</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Ταξίδια χωρίς χρεώσεις</a></li>
+                                            <li><a class="dropdown-item" href="about.html#faqs">Χρεώσεις, επιτόκια και κόστη</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Συγκρίνετε τρέχοντες λογαριασμούς</a></li>
+                                            <li><a class="dropdown-item" href="../secured/el/account_types.php">Κάντε αίτηση για λογαριασμό</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Εξερευνήστε όλες τις δυνατότητες</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarΕπιχειρήσειςDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Επιχειρήσεις
+                        </a>
+                        <div class="dropdown-menu mega-menu business-mega-menu" aria-labelledby="navbarΕπιχειρήσειςDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Επιχειρήσεις banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Κάντε αίτηση για έναν δωρεάν ψηφιακό τραπεζικό λογαριασμό και ενταχθείτε σε πάνω από 450.000 ελληνικές επιχειρήσεις</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-business"><i class="bi bi-briefcase-fill me-2"></i> Επιχειρήσεις account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-corporate"><i class="bi bi-building me-2"></i> Corporate account</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Διαχείριση</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Επιχειρήσεις Toolkit</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Χώροι</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Διαχείρισηr</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Μαζικές πληρωμές</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Στείλτε χρήματα στο εξωτερικό</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Δανεισμός</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Αποπληρωμή του bounce back δανείου σας</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Πληρώστε καθώς μεγαλώνετε</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Εργαλεία</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Περιηγηθείτε σε δωρεάν επιχειρηματικούς οδηγούς</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Κινητές καταθέσεις επιταγών</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Διαδικτυακή τραπεζική</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Περισσότερα</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="about.html#faqs">Επιχειρήσεις account eligibility</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Συγκρίνετε επιχειρηματικούς λογαριασμούς</a></li>
+                                            <li><a class="dropdown-item" href="../secured/el/account_types.php">Κάντε αίτηση για λογαριασμό</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Εξερευνήστε όλες τις δυνατότητες</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarΣχετικάDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Σχετικά
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarΣχετικάDropdown">
+                            <li><a class="dropdown-item" href="about.html">Σχετικά με εμάς</a></li>
+                            <li><a class="dropdown-item" href="about.html#careers">Καριέρες</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="about.html#faqs">Βοήθεια</a>
+                    </li>
+                    
+
+                    </ul>
+                <div class="d-flex align-items-center">
+                    <a href="../secured/el/login.php" class="btn btn-outline-primary me-2">Σύνδεση</a>
+                    <a href="../secured/el/account_types.php" class="btn btn-primary">Αίτηση τώρα</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="56" tabindex="-1">
+
+        <section id="home" class="hero-section text-white d-flex align-items-center min-vh-100 py-5">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Τα Χρήματά σας, με τον Τρόπο σας. Με Ασφάλεια.
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            Ζήστε πραγματικά ευέλικτη, διαισθητική και ασφαλή διαδικτυακή τραπεζική σχεδιασμένη για τη σύγχρονη ζωή. Εγγραφείτε στην SecureBank σήμερα!
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="../secured/el/account_types.php" class="btn btn-primary btn-lg">Αίτηση για Λογαριασμό</a>
+                            <a href="index.html#services" class="btn btn-lg btn-outline-light">Μάθετε Περισσότερα</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Οι Υπηρεσίες μας</h2>
+                    <p class="lead text-muted">Η τραπεζική έγινε εύκολη, ασφαλής και έξυπνη.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-exchange text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Απρόσκοπτες Μεταφορές</h5>
+                                <p class="card-text text-muted">Στείλτε και λάβετε χρήματα άμεσα, τοπικά και διεθνώς, με χαμηλές χρεώσεις.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-credit-card-fill text-success fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Έξυπνες Δαπάνες</h5>
+                                <p class="card-text text-muted">Παρακολουθήστε τις δαπάνες σας, ορίστε προϋπολογισμούς και λάβετε πληροφορίες δαπανών σε πραγματικό χρόνο.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-safe-fill text-info fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Ασφαλείς Αποταμιεύσεις</h5>
+                                <p class="card-text text-muted">Αυξήστε τα χρήματά σας με ανταγωνιστικά επιτόκια και ευέλικτες επιλογές αποταμίευσης.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-warning fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Επενδυτικές Ευκαιρίες</h5>
+                                <p class="card-text text-muted">Εξερευνήστε προσαρμοσμένα επενδυτικά προϊόντα για να σας βοηθήσουν να επιτύχετε τους οικονομικούς σας στόχους.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-wallet-fill text-danger fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Ψηφιακό Πορτοφόλι</h5>
+                                <p class="card-text text-muted">Διαχειριστείτε όλες τις κάρτες και τις πληρωμές σας σε ένα ασφαλές, βολικό ψηφιακό πορτοφόλι.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill text-secondary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Υποστήριξη 24/7</h5>
+                                <p class="card-text text-muted">Η αφοσιωμένη ομάδα εξυπηρέτησης πελατών μας είναι πάντα εδώ για να σας βοηθήσει.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="accounts" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Λογαριασμοί Σχεδιασμένοι για Εσάς</h2>
+                    <p class="lead text-muted">Είτε είστε άτομο, ζευγάρι ή επιχείρηση, έχουμε τον τέλειο λογαριασμό.</p>
+                </div>
+                <div id="accounts-personal" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/personal-account.jpg" class="img-fluid rounded shadow-lg" alt="Banking Προσωπικού Λογαριασμού" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-fill text-primary me-2"></i> Προσωπικά Λογαριασμοί</h3>
+                        <p class="lead text-muted">Διαχειριστείτε τα καθημερινά σας οικονομικά με ευκολία.</p>
+                        <p>Οι προσωπικοί μας λογαριασμοί προσφέρουν όλα όσα χρειάζεστε για σύγχρονη τραπεζική: άμεσες πληρωμές, έξυπνα εργαλεία προϋπολογισμού και ανταγωνιστικά επιτόκια αποταμίευσης. Απολαύστε τραπεζικές υπηρεσίες χωρίς χρεώσεις και μια όμορφη εμπειρία εφαρμογής.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Άμεσες Καταθέσεις και Αναλήψεις</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Προϋπολογισμός και Πληροφορίες Δαπανών</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Πληρωμή Λογαριασμών και Μόνιμες Εντολές</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 Ψηφιακή Υποστήριξη</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-primary mt-3">Ανοίξτε Προσωπικό Λογαριασμό</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-joint" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/joint-account.jpg" class="img-fluid rounded shadow-lg" alt="Joint Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-people-fill text-primary me-2"></i> Κοινοί Λογαριασμοί</h3>
+                        <p class="lead text-muted">Μοιραστείτε και διαχειριστείτε τα οικονομικά μαζί απρόσκοπτα.</p>
+                        <p>Είτε για ζευγάρια, οικογένειες ή κοινές οικιακές δαπάνες, οι κοινοί μας λογαριασμοί διευκολύνουν τη διαχείριση χρημάτων μαζί. Απολαύστε πλήρη ορατότητα, κοινές πληροφορίες δαπανών και ενσωματωμένο προϋπολογισμό.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Κοινό Υπόλοιπο και Συναλλαγές</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Κοινές Κατηγορίες Δαπανών</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Ατομικές Χρεωστικές Κάρτες</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Εύκολος Διαμοιρασμός Λογαριασμών</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-primary mt-3">Ανοίξτε Κοινό Λογαριασμό</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-student" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/student-account.jpg" class="img-fluid rounded shadow-lg" alt="Student Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-mortarboard-fill text-warning me-2"></i> Φοιτητικοί Λογαριασμοί</h3>
+                        <p class="lead text-muted">Τραπεζική σχεδιασμένη για το εκπαιδευτικό σας ταξίδι.</p>
+                        <p>Ειδικοί λογαριασμοί για φοιτητές χωρίς μηνιαίες χρεώσεις, εκπαιδευτικούς πόρους και χαρακτηριστικά που σας βοηθούν να διαχειριστείτε τα οικονομικά σας ενώ σπουδάζετε. Τέλειο για φοιτητές πανεπιστημίου και κολλεγίου.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Χωρίς Μηνιαίες Χρεώσεις Συντήρησης</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Φοιτητικές εκπτώσεις και οφέλη</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Εργαλεία Οικονομικής Εκπαίδευσης</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Υποστήριξη Διεθνών Μεταφορών</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-warning mt-3">Ανοίξτε Φοιτητικό Λογαριασμό</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-business" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/business-account.jpg" class="img-fluid rounded shadow-lg" alt="Banking Επιχειρηματικού Λογαριασμού" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-briefcase-fill text-primary me-2"></i> Επιχειρήσεις Λογαριασμοί</h3>
+                        <p class="lead text-muted">Ενδυναμώστε την επιχείρησή σας με έξυπνα οικονομικά εργαλεία.</p>
+                        <p>Σχεδιασμένοι για επιχειρηματίες, ελεύθερους επαγγελματίες και αναπτυσσόμενες επιχειρήσεις, οι επιχειρηματικοί μας λογαριασμοί απλοποιούν τη χρηματοοικονομική διαχείριση. Απολαύστε εύκολη τιμολόγηση, παρακολούθηση εξόδων και αφοσιωμένη επιχειρηματική υποστήριξη.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Ενσωματωμένη Τιμολόγηση και Πληρωμές</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Πρόσβαση Πολλαπλών Χρηστών</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Διαχείριση Εξόδων και Αναφορές</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Αφοσιωμένη επιχειρηματική υποστήριξη</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-primary mt-3">Ανοίξτε Επιχειρηματικό Λογαριασμό</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-corporate" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/corporate-account.jpg" class="img-fluid rounded shadow-lg" alt="Corporate Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-building text-secondary me-2"></i> Corporate Λογαριασμοί</h3>
+                        <p class="lead text-muted">Τραπεζική επιχειρηματικού επιπέδου για μεγάλους οργανισμούς.</p>
+                        <p>Ολοκληρωμένες τραπεζικές λύσεις για εταιρείες και μεγάλες επιχειρήσεις. Προηγμένη διαχείριση ταμείου, υποστήριξη πολλαπλών νομισμάτων και αφοσιωμένους διαχειριστές σχέσεων για πολύπλοκες οικονομικές ανάγκες.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Treasury Διαχείρισηment Λύσεις</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Λειτουργίες Πολλαπλών Νομισμάτων</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Αφοσιωμένος Διαχειριστής Σχέσεων</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Προηγμένες Αναφορές και Αναλυτικά</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-secondary mt-3">Ανοίξτε Εταιρικό Λογαριασμό</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-teen" class="row g-5 align-items-center flex-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/teen-account.jpg" class="img-fluid rounded shadow-lg" alt="Teen Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-standing text-danger me-2"></i> Εφηβικοί Λογαριασμοί</h3>
+                        <p class="lead text-muted">Ασφαλής τραπεζική για εφήβους με γονική επίβλεψη.</p>
+                        <p>Ειδικά σχεδιασμένο για εφήβους ηλικίας 13-17 ετών με γονικούς ελέγχους, όρια δαπανών και οικονομική εκπαίδευση. Βοηθήστε τον έφηβό σας να μάθει υπεύθυνη διαχείριση χρημάτων σε ασφαλές περιβάλλον.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Γονικοί Έλεγχοι και Παρακολούθηση</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Όρια Δαπανών και Ειδοποιήσεις</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Πόροι Οικονομικής Εκπαίδευσης</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Ασφαλής Διαδικτυακή και Κινητή Τραπεζική</li>
+                        </ul>
+                        <a href="../secured/el/account_types.php" class="btn btn-danger mt-3">Ανοίξτε Εφηβικό Λογαριασμό</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Σχετικά SecureBank</h2>
+                    <p class="lead text-muted">Ο αξιόπιστος εταίρος σας στην οικονομική ανάπτυξη.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="fs-5 text-muted">
+                            Στην SecureBank, πιστεύουμε στο να κάνουμε την τραπεζική απλή, διαφανή και προσβάσιμη σε όλους. Ιδρύθηκε με το όραμα της ενδυνάμωσης ατόμων και επιχειρήσεων μέσω καινοτόμου χρηματοοικονομικής τεχνολογίας, είμαστε αφοσιωμένοι στην παροχή ασφαλών, αποτελεσματικών και φιλικών προς τον χρήστη τραπεζικών λύσεων.
+                        </p>
+                        <p class="fs-5 text-muted">
+                            Η αποστολή μας είναι να σας βοηθήσουμε να επιτύχετε τους οικονομικούς σας στόχους προσφέροντας εξατομικευμένες υπηρεσίες, ανταγωνιστικά επιτόκια και απρόσκοπτη ψηφιακή εμπειρία. Ρυθμιζόμαστε από την Κεντρική Τράπεζα της Νιγηρίας και είμαστε αφοσιωμένοι στα υψηλότερα πρότυπα ασφάλειας και συμμόρφωσης.
+                        </p>
+                        <a href="about.html" class="btn btn-primary mt-4">Μάθετε περισσότερα για την αποστολή μας</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="signup-section" class="py-5 text-center text-white bg-primary">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Έτοιμοι για Εξυπνότερη Τραπεζική;</h2>
+                <p class="lead mb-5">Εγγραφείτε σε χιλιάδες ευχαριστημένους πελάτες που ήδη βιώνουν το μέλλον της τραπεζικής.</p>
+                <div class="d-flex justify-content-center flex-wrap">
+                    <a href="../secured/el/account_types.php" class="btn btn-lg btn-light me-md-3 mb-3 mb-md-0">Αποκτήστε τον Προσωπικό σας Λογαριασμό Τώρα</a>
+                    <a href="../secured/el/account_types.php" class="btn btn-lg btn-outline-light">Ανοίξτε Επιχειρηματικό Λογαριασμό</a>
+                </div>
+            </div>
+        </section>
+        </main>
+    <footer id="contact" class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">SecureBank</h5>
+                    <p>Ο ασφαλής και αξιόπιστος εταίρος διαδικτυακής τραπεζικής σας. Τραπεζική που έγινε εύκολη, οπουδήποτε, οποτεδήποτε.</p>
+                    
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Γρήγοροι Σύνδεσμοι</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Αρχική</a></li>
+                        <li><a href="index.html#services" class="text-white-50 text-decoration-none">Υπηρεσίες</a></li>
+                        <li><a href="index.html#accounts" class="text-white-50 text-decoration-none">Λογαριασμοί</a></li>
+                        <li><a href="index.html#about" class="text-white-50 text-decoration-none">Σχετικά με εμάς</a></li>
+                        <li><a href="about.html#faqs" class="text-white-50 text-decoration-none">Συχνές Ερωτήσεις</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Νομικά</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="legal.html#privacy-policy" class="text-white-50 text-decoration-none">Πολιτική Απορρήτου</a></li>
+                        <li><a href="legal.html#terms-conditions" class="text-white-50 text-decoration-none">Όροι & Προϋποθέσεις</a></li>
+                        <li><a href="legal.html#security" class="text-white-50 text-decoration-none">Ασφάλεια</a></li>
+                        <li><a href="legal.html#cookie-policy" class="text-white-50 text-decoration-none">Πολιτική Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Επικοινωνήστε μαζί μας</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>10 rue du chapitre, 94370 sucy en brie, France</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@eurosbnks.com" class="text-white-50 text-decoration-none">info@eurosbnks.com</a></li>
+                        <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+33748504539" class="text-white-50 text-decoration-none">+33 748504539</a></li>
+                        <li><a href="about.html#contact-us" class="text-white-50 text-decoration-none"><i class="bi bi-clock-fill me-2"></i>Ώρες λειτουργίας</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center pt-3">
+                <a href="#main-content" class="btn btn-link text-white-50 mb-2" aria-label="Επιστροφή στην κορυφή">Επιστροφή στην κορυφή &uarr;</a>
+                <p class="mb-0">&copy; 2025 SecureBank. Όλα τα δικαιώματα διατηρούνται. Η SecureBank είναι σήμα κατατεθέν.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="../js/consent-modal.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+    
+    <script src="../secured/js/floating-language-widget.js"></script>
+</body>
+</html>

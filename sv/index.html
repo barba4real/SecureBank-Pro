@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Secure Online Banking | Privat, Joint & Företag Konton</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="SecureBank erbjuder säker internetbank för personliga, gemensamma och företagskonton. Hantera dina pengar med förtroende.">
+    <meta name="keywords" content="bankverksamhet, internetbank, personligt konto, företagskonto, gemensamt konto, SecureBank, finans">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="../image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="../image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile-responsive.css">
+    <link rel="stylesheet" href="../css/whatsapp-widget.css">
+    <link rel="stylesheet" href="../css/consent-modal.css">
+    <style>
+        * { outline: none !important; }
+        *:focus { outline: none !important; box-shadow: none !important; }
+        .dropup .dropdown-toggle::after { transform: rotate(180deg); }
+        .dropup .dropdown-toggle[aria-expanded="true"]::after { transform: rotate(0deg); }
+        html { scroll-padding-top: 86px; }
+    </style>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <!-- Accessibility: Hoppa till huvudinnehåll link -->
+    <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-primary text-white px-3 py-2 z-3">Hoppa till huvudinnehåll</a>
+
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3 fixed-top" aria-label="Huvudnavigering">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="../assets/images/logo.png" alt="SecureBank Logo" class="img-fluid me-2" style="max-height: 40px;">
+                <span class="fw-bold fs-4 text-primary">SecureBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Växla navigering">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarPrivatDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Privat
+                        </a>
+                        <div class="dropdown-menu mega-menu personal-mega-menu" aria-labelledby="navbarPrivatDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Privat banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Bemästra dina pengar med Which? Rekommenderat Löpande Konto 2024</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-personal"><i class="bi bi-person-fill me-2"></i> Privat account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-joint"><i class="bi bi-people-fill me-2"></i> Joint account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-student"><i class="bi bi-mortarboard-fill me-2"></i> Student account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-teen"><i class="bi bi-person-standing me-2"></i> Teen account <span class="badge bg-primary ms-2">New</span></a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Hantera</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Utrymmen</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Avrundningar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Virtuella kort</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Hanterar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Anslutna kort</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Skicka pengar utomlands</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Låna</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Privat overdraft</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Verktyg för övertrasseringsberättigande</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Kalkylator för övertrasseringskostnader</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Spara</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Easy Sparar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Fixed Sparar</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Verktyg</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Budgetplanerare</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Internetbank</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobila checkinsättningar</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Mer</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Avgiftsfria resor</a></li>
+                                            <li><a class="dropdown-item" href="about.html#faqs">Avgifter, priser och kostnader</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Jämför löpande konton</a></li>
+                                            <li><a class="dropdown-item" href="../secured/sv/account_types.php">Ansök om ett konto</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Utforska alla funktioner</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarFöretagDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Företag
+                        </a>
+                        <div class="dropdown-menu mega-menu business-mega-menu" aria-labelledby="navbarFöretagDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Företag banking</h6>
+                                        <p class="text-muted small px-3 mb-2">Ansök om ett gratis digitalt bankkonto och gå med över 450 000 svenska företag</p>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#accounts-business"><i class="bi bi-briefcase-fill me-2"></i> Företag account</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts-corporate"><i class="bi bi-building me-2"></i> Corporate account</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Hantera</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Företag Toolkit</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Utrymmen</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Bills Hanterar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Massbetalningar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Skicka pengar utomlands</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Låna</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Återbetala ditt bounce back-lån</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Betala när du växer</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <h6 class="dropdown-header">Verktyg</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="index.html#services">Bläddra bland gratis företagsguider</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Mobila checkinsättningar</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Internetbank</a></li>
+                                        </ul>
+                                        <h6 class="dropdown-header mt-3">Mer</h6>
+                                        <ul class="list-unstyled">
+                                            <li><a class="dropdown-item" href="about.html#faqs">Företag account eligibility</a></li>
+                                            <li><a class="dropdown-item" href="index.html#accounts">Jämför företagskonton</a></li>
+                                            <li><a class="dropdown-item" href="../secured/sv/account_types.php">Ansök om ett konto</a></li>
+                                            <li><a class="dropdown-item" href="index.html#services">Utforska alla funktioner</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarOm OssDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Om Oss
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarOm OssDropdown">
+                            <li><a class="dropdown-item" href="about.html">Om Oss</a></li>
+                            <li><a class="dropdown-item" href="about.html#careers">Karriär</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="about.html#faqs">Hjälp</a>
+                    </li>
+                    
+
+                    </ul>
+                <div class="d-flex align-items-center">
+                    <a href="../secured/sv/login.php" class="btn btn-outline-primary me-2">Logga In</a>
+                    <a href="../secured/sv/account_types.php" class="btn btn-primary">Ansök nu</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="main-content" data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="56" tabindex="-1">
+
+        <section id="home" class="hero-section text-white d-flex align-items-center min-vh-100 py-5">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInDown">
+                            Dina Pengar, Ditt Sätt. Säkert.
+                        </h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">
+                            Upplev verkligt flexibel, intuitiv och säker internetbank designad för det moderna livet. Gå med i SecureBank idag!
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="../secured/sv/account_types.php" class="btn btn-primary btn-lg">Ansök om ett Konto</a>
+                            <a href="index.html#services" class="btn btn-lg btn-outline-light">Läs Mer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Våra Tjänster</h2>
+                    <p class="lead text-muted">Bank gjort enkelt, säkert och smart.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-exchange text-primary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Sömlösa Överföringar</h5>
+                                <p class="card-text text-muted">Skicka och ta emot pengar omedelbart, lokalt och internationellt, med låga avgifter.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-credit-card-fill text-success fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Smart Utgifter</h5>
+                                <p class="card-text text-muted">Spåra dina utgifter, sätt budgetar och få utgiftsinsikter i realtid.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-safe-fill text-info fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Säkert Sparande</h5>
+                                <p class="card-text text-muted">Låt dina pengar växa med konkurrenskraftiga räntor och flexibla sparalternativ.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-warning fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Investeringsmöjligheter</h5>
+                                <p class="card-text text-muted">Utforska skräddarsydda investeringsprodukter för att hjälpa dig nå dina finansiella mål.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-wallet-fill text-danger fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">Digital Plånbok</h5>
+                                <p class="card-text text-muted">Hantera alla dina kort och betalningar i en säker, bekväm digital plånbok.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col-md-4">
+                        <div class="card h-100 text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-patch-check-fill text-secondary fs-1 mb-3"></i>
+                                <h5 class="card-title fw-bold">24/7 Support</h5>
+                                <p class="card-text text-muted">Vårt dedikerade kundsupportteam finns alltid här för att hjälpa dig.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="accounts" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Konton Designade för Dig</h2>
+                    <p class="lead text-muted">Oavsett om du är en individ, ett par eller ett företag, har vi det perfekta kontot.</p>
+                </div>
+                <div id="accounts-personal" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/personal-account.jpg" class="img-fluid rounded shadow-lg" alt="Privatkonto Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-fill text-primary me-2"></i> Privat Konton</h3>
+                        <p class="lead text-muted">Hantera din vardagsfinanser med lätthet.</p>
+                        <p>Våra personliga konton erbjuder allt du behöver för modern bankverksamhet: omedelbara betalningar, smarta budgetverktyg och konkurrenskraftiga sparräntor. Njut av avgiftsfri bankverksamhet och en vacker appupplevelse.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Omedelbara Insättningar och Uttag</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Budgetering och Utgiftsinsikter</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Räkningsbetalning och Stående Order</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> 24/7 Digital Support</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-primary mt-3">Öppna ett Privatkonto</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-joint" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/joint-account.jpg" class="img-fluid rounded shadow-lg" alt="Joint Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-people-fill text-primary me-2"></i> Gemensamma Konton</h3>
+                        <p class="lead text-muted">Dela och hantera finanser tillsammans sömlöst.</p>
+                        <p>Oavsett om det är för par, familjer eller delade hushållsutgifter, gör våra gemensamma konton det enkelt att hantera pengar tillsammans. Njut av full synlighet, delade utgiftsinsikter och integrerad budgetering.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Delat Saldo och Transaktioner</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Gemensamma Utgiftskategorier</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Individuella Betalkort</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Enkel Räkningsdelning</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-primary mt-3">Öppna ett Gemensamt Konto</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-student" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/student-account.jpg" class="img-fluid rounded shadow-lg" alt="Student Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-mortarboard-fill text-warning me-2"></i> Studentkonton</h3>
+                        <p class="lead text-muted">Bankverksamhet designad för din utbildningsresa.</p>
+                        <p>Speciella konton för studenter utan månadsavgifter, utbildningsresurser och funktioner för att hjälpa dig hantera din ekonomi medan du studerar. Perfekt för universitets- och högskolestudenter.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Inga Månatliga Underhållsavgifter</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Studentrabatter och Fördelar</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Finansiella Utbildningsverktyg</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Internationell Överföringssupport</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-warning mt-3">Öppna ett Studentkonto</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-business" class="row g-5 align-items-center flex-row-reverse mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/business-account.jpg" class="img-fluid rounded shadow-lg" alt="Företagskonto Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-briefcase-fill text-primary me-2"></i> Företag Konton</h3>
+                        <p class="lead text-muted">Stärk ditt företag med smarta finansiella verktyg.</p>
+                        <p>Designade för entreprenörer, frilansare och växande företag, förenklar våra företagskonton finansiell hantering. Njut av enkel fakturering, utgiftsspårning och dedikerad företagssupport.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Integrerad Fakturering och Betalningar</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Flermanvändaråtkomst</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Utgiftshantering och Rapportering</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dedikerad Företagssupport</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-primary mt-3">Öppna ett Företagskonto</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-corporate" class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/corporate-account.jpg" class="img-fluid rounded shadow-lg" alt="Corporate Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-building text-secondary me-2"></i> Företagskonton</h3>
+                        <p class="lead text-muted">Företagsklass bankverksamhet för stora organisationer.</p>
+                        <p>Omfattande banklösningar för företag och stora koncerner. Avancerad treasury-hantering, flervälutsstöd och dedikerade relationsansvariga för komplexa finansiella behov.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Treasury Hanterament Lösningar</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Flervälutaoperationer</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dedikerad Relationsansvarig</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Avancerad Rapportering och Analys</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-secondary mt-3">Öppna ett Företagskonto</a>
+                    </div>
+                </div>
+                <hr class="my-5">
+                <div id="accounts-teen" class="row g-5 align-items-center flex-row-reverse">
+                    <div class="col-lg-6">
+                        <img src="../assets/images/teen-account.jpg" class="img-fluid rounded shadow-lg" alt="Teen Account Banking" loading="lazy">
+                    </div>
+                    <div class="col-lg-6">
+                        <h3><i class="bi bi-person-standing text-danger me-2"></i> Ungdomskonton</h3>
+                        <p class="lead text-muted">Säker bankverksamhet för tonåringar med föräldraövervakning.</p>
+                        <p>Speciellt utformat för tonåringar i åldern 13-17 med föräldrakontroller, utgiftsgränser och finansiell utbildning. Hjälp din tonåring att lära sig ansvarsfull penninghantering i en säker miljö.</p>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Föräldrakontroller och Övervakning</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Utgiftsgränser och Varningar</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Finansiella Utbildningsresurser</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Säker Online och Mobilbank</li>
+                        </ul>
+                        <a href="../secured/sv/account_types.php" class="btn btn-danger mt-3">Öppna ett Ungdomskonto</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold text-primary">Om Oss SecureBank</h2>
+                    <p class="lead text-muted">Din pålitliga partner i finansiell tillväxt.</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <p class="fs-5 text-muted">
+                            På SecureBank tror vi på att göra bankverksamhet enkel, transparent och tillgänglig för alla. Grundad med visionen att stärka individer och företag genom innovativ finansiell teknologi, är vi engagerade i att tillhandahålla säkra, effektiva och användarvänliga banklösningar.
+                        </p>
+                        <p class="fs-5 text-muted">
+                            Vårt uppdrag är att hjälpa dig uppnå dina finansiella mål genom att erbjuda personliga tjänster, konkurrenskraftiga priser och en sömlös digital upplevelse. Vi regleras av Nigerias centralbank och är engagerade i de högsta standarderna för säkerhet och efterlevnad.
+                        </p>
+                        <a href="about.html" class="btn btn-primary mt-4">Läs Mer Om Vårt Uppdrag</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="signup-section" class="py-5 text-center text-white bg-primary">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-4">Redo för Smartare Banking?</h2>
+                <p class="lead mb-5">Gå med tusentals nöjda kunder som redan upplever framtiden för bankverksamhet.</p>
+                <div class="d-flex justify-content-center flex-wrap">
+                    <a href="../secured/sv/account_types.php" class="btn btn-lg btn-light me-md-3 mb-3 mb-md-0">Få Ditt Privatkonto Nu</a>
+                    <a href="../secured/sv/account_types.php" class="btn btn-lg btn-outline-light">Öppna ett Företagskonto</a>
+                </div>
+            </div>
+        </section>
+        </main>
+    <footer id="contact" class="bg-dark text-white-50 py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">SecureBank</h5>
+                    <p>Din säkra och pålitliga internetbankpartner. Bankverksamhet gjord enkel, var som helst, när som helst.</p>
+                    
+                </div>
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Snabblänkar</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Hem</a></li>
+                        <li><a href="index.html#services" class="text-white-50 text-decoration-none">Tjänster</a></li>
+                        <li><a href="index.html#accounts" class="text-white-50 text-decoration-none">Konton</a></li>
+                        <li><a href="index.html#about" class="text-white-50 text-decoration-none">Om Oss</a></li>
+                        <li><a href="about.html#faqs" class="text-white-50 text-decoration-none">Vanliga Frågor</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white mb-3">Juridiskt</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="legal.html#privacy-policy" class="text-white-50 text-decoration-none">Integritetspolicy</a></li>
+                        <li><a href="legal.html#terms-conditions" class="text-white-50 text-decoration-none">Villkor</a></li>
+                        <li><a href="legal.html#security" class="text-white-50 text-decoration-none">Säkerhet</a></li>
+                        <li><a href="legal.html#cookie-policy" class="text-white-50 text-decoration-none">Cookie-policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="text-white mb-3">Kontakta Oss</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-geo-alt-fill me-2"></i>10 rue du chapitre, 94370 sucy en brie, France</li>
+                        <li><i class="bi bi-envelope-fill me-2"></i><a href="mailto:info@eurosbnks.com" class="text-white-50 text-decoration-none">info@eurosbnks.com</a></li>
+                        <li><i class="bi bi-telephone-fill me-2"></i><a href="tel:+33748504539" class="text-white-50 text-decoration-none">+33 748504539</a></li>
+                        <li><a href="about.html#contact-us" class="text-white-50 text-decoration-none"><i class="bi bi-clock-fill me-2"></i>Öppettider</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 border-secondary">
+            <div class="text-center pt-3">
+                <a href="#main-content" class="btn btn-link text-white-50 mb-2" aria-label="Tillbaka till toppen">Tillbaka till toppen &uarr;</a>
+                <p class="mb-0">&copy; 2025 SecureBank. Alla rättigheter förbehållna. SecureBank är ett registrerat varumärke.</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="../js/consent-modal.js"></script>
+    <script src="../js/whatsapp-widget.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="../js/script.js"></script>
+    
+    <script src="../secured/js/floating-language-widget.js"></script>
+</body>
+</html>

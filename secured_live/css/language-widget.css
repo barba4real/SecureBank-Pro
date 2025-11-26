@@ -1,0 +1,191 @@
+/* Language Widget Styles */
+#floating-language-widget {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: #c8a2c8;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: 'Inter', sans-serif;
+    min-width: 120px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: #c8a2c8;
+    color: white;
+    user-select: none;
+}
+
+.language-toggle:hover {
+    background: #0b5ed7;
+}
+
+.language-toggle .flag-icon {
+    width: 20px;
+    height: 15px;
+    margin-right: 8px;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.language-toggle .lang-code {
+    font-weight: 600;
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.language-toggle i {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    margin-left: auto;
+}
+
+.language-toggle.active i {
+    transform: rotate(180deg);
+}
+
+.language-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-top: 5px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.language-options.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
+    margin: 2px;
+    color: #333;
+}
+
+.language-option:hover {
+    background-color: #f8f9fa;
+}
+
+.language-option.active {
+    background-color: #e3f2fd;
+    color: #0d6efd;
+}
+
+.language-option .flag-icon {
+    width: 20px;
+    height: 15px;
+    margin-right: 10px;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.language-option span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Inline Language Widget */
+.language-widget-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-widget-inline select {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 14px;
+    background: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #floating-language-widget {
+        top: 10px;
+        right: 10px;
+        left: auto;
+        transform: none;
+        min-width: 100px;
+    }
+    
+    .language-toggle {
+        padding: 8px 12px;
+    }
+    
+    .language-option {
+        padding: 10px 12px;
+    }
+    
+    .language-options {
+        right: 0;
+        left: auto;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    #floating-language-widget {
+        top: 5px;
+        right: 5px;
+    }
+    
+    .language-toggle .lang-code {
+        display: none;
+    }
+    
+    .language-toggle {
+        padding: 6px 10px;
+        min-width: 40px;
+    }
+}
+
+/* Animation for smooth transitions */
+.language-option:active {
+    transform: scale(0.98);
+}
+
+/* Scrollbar styling for language options */
+.language-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.language-options::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.language-options::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.language-options::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

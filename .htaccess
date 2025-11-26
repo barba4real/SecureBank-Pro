@@ -1,0 +1,21 @@
+# Custom error pages
+ErrorDocument 404 /eurosbnks/404.php
+
+# Basic security - only if mod_rewrite is enabled
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Force HTTPS only in production
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Block sensitive files
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>

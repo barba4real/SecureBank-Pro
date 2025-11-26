@@ -1,0 +1,333 @@
+/* Mobile Responsive Styles */
+
+/* Base mobile styles */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    /* Sidebar adjustments */
+    #sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+    
+    #wrapper.toggled #sidebar-wrapper {
+        left: 0;
+    }
+    
+    #page-content-wrapper {
+        width: 100%;
+        padding-left: 0;
+    }
+    
+    /* Cards */
+    .card {
+        margin-bottom: 15px;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    /* Tables */
+    .table-responsive {
+        font-size: 12px;
+    }
+    
+    .table th,
+    .table td {
+        padding: 8px 4px;
+        white-space: nowrap;
+    }
+    
+    /* Forms */
+    .form-control,
+    .form-select {
+        font-size: 16px; /* Prevent zoom on iOS */
+        padding: 12px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    /* Modal adjustments */
+    .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    /* Bank card */
+    .bank-card {
+        transform: scale(0.85);
+        margin: 10px auto;
+    }
+    
+    /* Transfer form */
+    .transfer-type-card {
+        margin-bottom: 10px;
+    }
+    
+    .transfer-type-card .card-body {
+        padding: 10px;
+        text-align: center;
+    }
+    
+    /* Navigation */
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 8px 15px;
+    }
+    
+    /* Dashboard cards */
+    .row.mb-4 .col-lg-8,
+    .row.mb-4 .col-lg-4 {
+        margin-bottom: 15px;
+    }
+    
+    /* Quick actions */
+    .row.row-cols-2 .col {
+        margin-bottom: 10px;
+    }
+    
+    .btn.py-3 {
+        padding: 15px 10px !important;
+        font-size: 12px;
+    }
+    
+    /* PIN modal */
+    .keypad .btn {
+        height: 45px;
+        font-size: 1rem;
+    }
+    
+    .pin-display {
+        margin-bottom: 20px;
+    }
+    
+    /* Progress bars */
+    .progress {
+        height: 6px;
+    }
+    
+    /* Alerts */
+    .alert {
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    /* Badges */
+    .badge {
+        font-size: 0.7em;
+        padding: 0.3em 0.5em;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .card-body {
+        padding: 10px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+    
+    .table-responsive {
+        font-size: 11px;
+    }
+    
+    .modal-dialog {
+        margin: 5px;
+        max-width: calc(100% - 10px);
+    }
+    
+    .bank-card {
+        transform: scale(0.75);
+    }
+    
+    .keypad .btn {
+        height: 40px;
+        font-size: 0.9rem;
+    }
+    
+    .form-control,
+    .form-select {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+    .modal-dialog {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .bank-card {
+        transform: scale(0.7);
+    }
+    
+    .keypad {
+        transform: scale(0.9);
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    .btn,
+    .list-group-item,
+    .card {
+        min-height: 44px; /* Apple's recommended touch target size */
+    }
+    
+    .keypad .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .card:hover {
+        transform: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+    
+    .transfer-type-card:hover {
+        transform: none;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .bank-card-logo,
+    .navbar-brand img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1a1a1a;
+        color: #ffffff;
+    }
+    
+    .card {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    .navbar {
+        background-color: #2d2d2d !important;
+    }
+    
+    .table {
+        color: #ffffff;
+    }
+    
+    .table th {
+        background-color: #3d3d3d;
+    }
+    
+    .form-control,
+    .form-select {
+        background-color: #3d3d3d;
+        border-color: #555;
+        color: #ffffff;
+    }
+    
+    .modal-content {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    #sidebar-wrapper,
+    .navbar,
+    .btn,
+    .modal {
+        display: none !important;
+    }
+    
+    #page-content-wrapper {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .card {
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+    
+    .table {
+        border-collapse: collapse !important;
+    }
+    
+    .table th,
+    .table td {
+        border: 1px solid #000 !important;
+    }
+}

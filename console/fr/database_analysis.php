@@ -1,0 +1,992 @@
+<?php
+session_start();
+require_once 'auth.php';
+checkAuth();
+require_once '../../backend/db_connect.php';
+
+// Fallback function for application approval and account creation
+if (!function_exists('approveApplicationAndCreateAccount')) {
+    function approveApplicationAndCreateAccount($app_id, $admin_username) {
+        global $conn;
+        
+        try {
+            // Get application details
+            $stmt = $conn->prepare("SELECT * FROM applications WHERE id = ?");
+            $stmt->bind_param("i", $app_id);
+            $stmt->execute();
+            $app = $stmt->get_result()->fetch_assoc();
+            
+            if (!$app) {
+                return ['success' => false, 'message' => 'Application not found'];
+            }
+            
+            $data = json_decode($app['form_data'], true);
+            $type = $app['application_type'];
+            
+            // Generate user_id
+            $letters = 'ABCDEFGHIJKLMNPQRSTUVWXYZ';
+            $random_letter = $letters[random_int(0, 23)];
+            $hex_part = bin2hex(random_bytes(4));
+            $user_id = 'USR' . $random_letter . strtoupper(substr($hex_part, 0, 7));
+            
+            $conn->begin_transaction();
+            
+            // Extract user info
+            $user_info = extractUserInfo($type, $data);
+            
+            // Create user - check if table exists
+            $result = $conn->query("SHOW TABLES LIKE 'users'");
+            if ($result->num_rows > 0) {
+                $stmt = $conn->prepare("INSERT INTO users (user_id, full_name, email, status, created_at) VALUES (?, ?, ?, 'active', NOW())");
+                $stmt->bind_param('sss', $user_id, $user_info['full_name'], $user_info['email']);
+                $stmt->execute();
+            }
+            
+            // Create account - check if table exists
+            $result = $conn->query("SHOW TABLES LIKE 'accounts'");
+            if ($result->num_rows > 0) {
+                $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ123456789';
+                $acc_random = '';
+                for ($i = 0; $i < 12; $i++) {
+                    $acc_random .= $chars[rand(0, strlen($chars) - 1)];
+                }
+                $account_id = 'ACC' . $acc_random;
+                $account_number = '1000' . str_pad(rand(100000, 999999), 6, '0', STR_PAD_LEFT);
+                $country = $data['country'] ?? 'DE';
+                $iban = $country . '89' . $account_number . '0000000000';
+                
+                $stmt = $conn->prepare("INSERT INTO accounts (account_id, user_id, account_number, iban, balance, status, account_type) VALUES (?, ?, ?, ?, 0.00, 'active', 'savings')");
+                $stmt->bind_param('ssss', $account_id, $user_id, $account_number, $iban);
+                $stmt->execute();
+            }
+            
+            // Create profile - check if table exists
+            $result = $conn->query("SHOW TABLES LIKE 'user_profiles'");
+            if ($result->num_rows > 0) {
+                $mobile_number = $user_info['phone'];
+                $address = $data['address'] ?? '';
+                $city = $data['city'] ?? '';
+                $date_of_birth = $data['date_of_birth'] ?? null;
+                
+                $stmt = $conn->prepare("INSERT INTO user_profiles (user_id, mobile_number, date_of_birth, address, city, country, created_at) VALUES (?, ?, ?, ?, ?, ?, NOW())");
+                $stmt->bind_param('ssssss', $user_id, $mobile_number, $date_of_birth, $address, $city, $country);
+                $stmt->execute();
+            }
+            
+            $conn->commit();
+            
+            // Delete the application record after successful account creation
+            $stmt = $conn->prepare("DELETE FROM applications WHERE id = ?");
+            $stmt->bind_param('i', $app_id);
+            $stmt->execute();
+            
+            return [
+                'success' => true, 
+                'user_id' => $user_id, 
+                'account_number' => $account_number,
+                'message' => 'Customer account created successfully'
+            ];
+            
+        } catch (Exception $e) {
+            if ($conn->inTransaction()) {
+                $conn->rollback();
+            }
+            return ['success' => false, 'message' => 'Account creation failed: ' . $e->getMessage()];
+        }
+    }
+    
+    function extractUserInfo($type, $data) {
+        switch ($type) {
+            case 'personal':
+            case 'student':
+            case 'teen':
+                return [
+                    'full_name' => trim(($data['first_name'] ?? '') . ' ' . ($data['last_name'] ?? '')),
+                    'email' => $data['email_address'] ?? $data['email'] ?? '',
+                    'phone' => $data['phone_number'] ?? $data['phone'] ?? ''
+                ];
+            case 'business':
+            case 'corporate':
+                return [
+                    'full_name' => $data['legal_business_name'] ?? $data['legal_name'] ?? '',
+                    'email' => $data['contact_email'] ?? '',
+                    'phone' => $data['contact_phone'] ?? ''
+                ];
+            case 'joint':
+                return [
+                    'full_name' => trim(($data['holder1_first_name'] ?? '') . ' ' . ($data['holder1_last_name'] ?? '')),
+                    'email' => $data['holder1_email'] ?? '',
+                    'phone' => $data['holder1_phone'] ?? ''
+                ];
+            default:
+                return ['full_name' => '', 'email' => '', 'phone' => ''];
+        }
+    }
+}
+
+if (!isSuperAdmin()) {
+    header('Location: dashboard.php');
+    exit;
+}
+
+$analysis = [];
+
+try {
+    // Get table counts
+    $tables = ['users', 'accounts', 'user_profiles', 'user_documents', 'user_kyc_profiles', 'transactions', 'user_sessions', 'applications'];
+    
+    foreach ($tables as $table) {
+        try {
+            $result = $conn->query("SELECT COUNT(*) as count FROM $table");
+            $analysis['counts'][$table] = $result ? $result->fetch_assoc()['count'] : 0;
+        } catch (Exception $e) {
+            $analysis['counts'][$table] = 'Table introuvable';
+        }
+    }
+    
+    // Enhanced Orphaned Records Analysis
+    $orphaned_checks = [
+        'users_without_accounts' => "SELECT COUNT(*) as count FROM users u LEFT JOIN accounts a ON u.user_id = a.user_id WHERE a.user_id IS NULL",
+        'accounts_without_users' => "SELECT COUNT(*) as count FROM accounts a LEFT JOIN users u ON a.user_id = u.user_id WHERE u.user_id IS NULL",
+        'users_without_profiles' => "SELECT COUNT(*) as count FROM users u LEFT JOIN user_profiles up ON u.user_id = up.user_id WHERE up.user_id IS NULL",
+        'profiles_without_users' => "SELECT COUNT(*) as count FROM user_profiles up LEFT JOIN users u ON up.user_id = u.user_id WHERE u.user_id IS NULL",
+        'documents_without_users' => "SELECT COUNT(*) as count FROM user_documents ud LEFT JOIN users u ON ud.user_id = u.user_id WHERE u.user_id IS NULL",
+        'kyc_without_users' => "SELECT COUNT(*) as count FROM user_kyc_profiles kyc LEFT JOIN users u ON kyc.user_id = u.user_id WHERE u.user_id IS NULL",
+        'transactions_without_accounts' => "SELECT COUNT(*) as count FROM transactions t LEFT JOIN accounts a ON t.account_id = a.account_id WHERE a.account_id IS NULL",
+        'sessions_without_users' => "SELECT COUNT(*) as count FROM sessions s LEFT JOIN users u ON s.user_id = u.user_id WHERE u.user_id IS NULL",
+        'applications_without_users' => "SELECT COUNT(*) as count FROM applications a LEFT JOIN users u ON a.user_id = u.user_id WHERE u.user_id IS NULL"
+    ];
+    
+    foreach ($orphaned_checks as $key => $query) {
+        try {
+            $result = $conn->query($query);
+            $analysis['orphaned'][$key] = $result ? $result->fetch_assoc()['count'] : 0;
+        } catch (Exception $e) {
+            $analysis['orphaned'][$key] = 'N/A';
+        }
+    }
+    
+    // Enhanced Duplicate Records Analysis
+    $duplicate_checks = [
+        'duplicate_user_ids' => "SELECT COUNT(*) as count FROM (SELECT user_id FROM users GROUP BY user_id HAVING COUNT(*) > 1) as dups",
+        'duplicate_emails' => "SELECT COUNT(*) as count FROM (SELECT email FROM users WHERE email IS NOT NULL AND email != '' GROUP BY email HAVING COUNT(*) > 1) as dups",
+        'duplicate_account_numbers' => "SELECT COUNT(*) as count FROM (SELECT account_number FROM accounts WHERE account_number IS NOT NULL GROUP BY account_number HAVING COUNT(*) > 1) as dups",
+        'duplicate_ibans' => "SELECT COUNT(*) as count FROM (SELECT iban FROM accounts WHERE iban IS NOT NULL GROUP BY iban HAVING COUNT(*) > 1) as dups",
+        'duplicate_phone_numbers' => "SELECT COUNT(*) as count FROM (SELECT phone FROM user_profiles WHERE phone IS NOT NULL AND phone != '' GROUP BY phone HAVING COUNT(*) > 1) as dups"
+    ];
+    
+    foreach ($duplicate_checks as $key => $query) {
+        try {
+            $result = $conn->query($query);
+            $analysis['duplicates'][$key] = $result ? $result->fetch_assoc()['count'] : 0;
+        } catch (Exception $e) {
+            $analysis['duplicates'][$key] = 'N/A';
+        }
+    }
+    
+    // Enhanced Invalid Data Analysis
+    $invalid_checks = [
+        'invalid_user_id_format' => "SELECT COUNT(*) as count FROM users WHERE user_id NOT REGEXP '^USR[A-Z][A-F0-9]{7}$'",
+        'users_missing_name' => "SELECT COUNT(*) as count FROM users WHERE full_name IS NULL OR full_name = ''",
+        'users_missing_email' => "SELECT COUNT(*) as count FROM users WHERE email IS NULL OR email = ''",
+        'invalid_email_format' => "SELECT COUNT(*) as count FROM users WHERE email IS NOT NULL AND email != '' AND email NOT REGEXP '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'",
+        'invalid_account_status' => "SELECT COUNT(*) as count FROM users WHERE status NOT IN ('active', 'inactive', 'suspended', 'pending')",
+        'accounts_missing_iban' => "SELECT COUNT(*) as count FROM accounts WHERE iban IS NULL OR iban = ''",
+        'accounts_missing_number' => "SELECT COUNT(*) as count FROM accounts WHERE account_number IS NULL OR account_number = ''",
+        'negative_balances' => "SELECT COUNT(*) as count FROM accounts WHERE balance < 0"
+    ];
+    
+    foreach ($invalid_checks as $key => $query) {
+        try {
+            $result = $conn->query($query);
+            $analysis['invalid'][$key] = $result ? $result->fetch_assoc()['count'] : 0;
+        } catch (Exception $e) {
+            $analysis['invalid'][$key] = 'N/A';
+        }
+    }
+    
+    // Sample orphaned data for review
+    
+    // Sample users without accounts
+    $result = $conn->query("SELECT u.user_id, u.full_name, u.email, u.status FROM users u LEFT JOIN accounts a ON u.user_id = a.user_id WHERE a.user_id IS NULL LIMIT 10");
+    $analysis['samples']['users_without_accounts'] = [];
+    while ($row = $result->fetch_assoc()) {
+        $analysis['samples']['users_without_accounts'][] = $row;
+    }
+    
+    // Sample users without profiles
+    $result = $conn->query("SELECT u.user_id, u.full_name, u.email FROM users u LEFT JOIN user_profiles up ON u.user_id = up.user_id WHERE up.user_id IS NULL LIMIT 10");
+    $analysis['samples']['users_without_profiles'] = [];
+    while ($row = $result->fetch_assoc()) {
+        $analysis['samples']['users_without_profiles'][] = $row;
+    }
+    
+} catch (Exception $e) {
+    $analysis['error'] = $e->getMessage();
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'Analyse de Base de Données - EurosBanks Console</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold">
+                <i class="fas fa-university me-2"></i>EurosBanks Console
+            </span>
+            <div class="navbar-nav ms-auto">
+                <a href="dashboard.php" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Retour au Tableau de Bord
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container mt-4">
+        <h2><i class="fas fa-chart-line me-2"></i>Rapport d'Analyse de Base de Données</h2>
+        <p class="text-muted">Analyse complète des tables liées aux utilisateurs et de l'intégrité des données</p>
+        
+        <?php if (isset($analysis['error'])): ?>
+            <div class="alert alert-danger">Erreur: <?= htmlspecialchars($analysis['error']) ?></div>
+        <?php endif; ?>
+        
+        <!-- Table Counts -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-table me-2"></i>Nombre d'Enregistrements par Table</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <?php foreach ($analysis['counts'] ?? [] as $table => $count): ?>
+                            <div class="col-md-3 mb-2">
+                                <strong><?= ucfirst(str_replace('_', ' ', $table)) ?>:</strong> 
+                                <span class="badge bg-info"><?= $count ?></span>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <!-- Orphaned Records -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-unlink me-2"></i>Analyse des Enregistrements Orphelins</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <?php foreach ($analysis['orphaned'] ?? [] as $type => $count): ?>
+                            <div class="col-md-6 mb-2">
+                                <strong><?= ucfirst(str_replace('_', ' ', $type)) ?>:</strong> 
+                                <span class="badge <?= $count > 0 ? 'bg-warning' : 'bg-success' ?>"><?= $count ?></span>
+                            </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs" id="analysisTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">Aperçu</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="duplicates-tab" data-bs-toggle="tab" data-bs-target="#duplicates" type="button" role="tab">Enregistrements Dupliqués</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="invalid-tab" data-bs-toggle="tab" data-bs-target="#invalid" type="button" role="tab">Données Invalides</button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="analysisTabContent">
+            <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                <!-- Data Integrity Issues Summary -->
+                <div class="row mb-4 mt-3">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-copy me-2"></i>Résumé des Enregistrements Dupliqués</h5>
+                            </div>
+                            <div class="card-body">
+                                <?php foreach ($analysis['duplicates'] ?? [] as $type => $count): ?>
+                                <div class="mb-2">
+                                    <strong><?= ucfirst($type) ?>:</strong> 
+                                    <span class="badge <?= $count > 0 ? 'bg-danger' : 'bg-success' ?>"><?= $count ?></span>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Résumé des Données Invalides</h5>
+                            </div>
+                            <div class="card-body">
+                                <?php foreach ($analysis['invalid'] ?? [] as $type => $count): ?>
+                                <div class="mb-2">
+                                    <strong><?= ucfirst(str_replace('_', ' ', $type)) ?>:</strong> 
+                                    <span class="badge <?= $count > 0 ? 'bg-danger' : 'bg-success' ?>"><?= $count ?></span>
+                                </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="duplicates" role="tabpanel">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-copy me-2"></i>Détails des Enregistrements Dupliqués</h5>
+                    </div>
+                    <div class="card-body">
+                        <?php
+                        // Get duplicate emails
+                        $duplicateEmails = $conn->query("SELECT email, COUNT(*) as count, GROUP_CONCAT(user_id) as user_ids FROM users WHERE email IS NOT NULL AND email != '' GROUP BY email HAVING COUNT(*) > 1");
+                        ?>
+                        
+                        <h6>Adresses Email Dupliquées</h6>
+                        <?php if ($duplicateEmails && $duplicateEmails->num_rows > 0): ?>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>Email</th><th>Nombre</th><th>IDs Utilisateur</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php while ($row = $duplicateEmails->fetch_assoc()): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($row['email']) ?></td>
+                                        <td><span class="badge bg-danger"><?= $row['count'] ?></span></td>
+                                        <td><?= htmlspecialchars($row['user_ids']) ?></td>
+                                    </tr>
+                                    <?php endwhile; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php else: ?>
+                        <p class="text-success">Aucune adresse email dupliquée trouvée</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="invalid" role="tabpanel">
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-exclamation-triangle me-2"></i>Détails des Données Invalides</h5>
+                    </div>
+                    <div class="card-body">
+                        <?php
+                        // Get users with invalid user_id format
+                        $invalidUserIds = $conn->query("SELECT user_id, full_name, email FROM users WHERE user_id NOT REGEXP '^USR[A-Z][A-F0-9]{7}$' LIMIT 20");
+                        
+                        // Get users with missing essential data
+                        $missingData = $conn->query("SELECT user_id, full_name, email, status FROM users WHERE full_name IS NULL OR full_name = '' OR email IS NULL OR email = '' LIMIT 20");
+                        ?>
+                        
+                        <h6>Format d'ID Utilisateur Invalide</h6>
+                        <?php if ($invalidUserIds && $invalidUserIds->num_rows > 0): ?>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>ID Utilisateur</th><th>Nom</th><th>Email</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php while ($row = $invalidUserIds->fetch_assoc()): ?>
+                                    <tr>
+                                        <td><span class="text-danger"><?= htmlspecialchars($row['user_id']) ?></span></td>
+                                        <td><?= htmlspecialchars($row['full_name']) ?></td>
+                                        <td><?= htmlspecialchars($row['email']) ?></td>
+                                    </tr>
+                                    <?php endwhile; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php else: ?>
+                        <p class="text-success">Tous les IDs utilisateur ont un format valide</p>
+                        <?php endif; ?>
+                        
+                        <h6>Utilisateurs avec Données Essentielles Manquantes</h6>
+                        <?php if ($missingData && $missingData->num_rows > 0): ?>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>ID Utilisateur</th><th>Nom</th><th>Email</th><th>Statut</th><th>Problèmes</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php while ($row = $missingData->fetch_assoc()): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($row['user_id']) ?></td>
+                                        <td><?= empty($row['full_name']) ? '<span class="text-danger">Manquant</span>' : htmlspecialchars($row['full_name']) ?></td>
+                                        <td><?= empty($row['email']) ? '<span class="text-danger">Manquant</span>' : htmlspecialchars($row['email']) ?></td>
+                                        <td><span class="badge bg-secondary"><?= htmlspecialchars($row['status']) ?></span></td>
+                                        <td>
+                                            <?php
+                                            $issues = [];
+                                            if (empty($row['full_name'])) $issues[] = 'Pas de nom';
+                                            if (empty($row['email'])) $issues[] = 'Pas d\'email';
+                                            echo '<span class="text-danger">' . implode(', ', $issues) . '</span>';
+                                            ?>
+                                        </td>
+                                    </tr>
+                                    <?php endwhile; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php else: ?>
+                        <p class="text-success">Tous les utilisateurs ont des données essentielles</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sample Data -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users me-2"></i>Utilisateurs Sans Comptes</h5>
+                    </div>
+                    <div class="card-body">
+                        <?php if (!empty($analysis['samples']['users_without_accounts'])): ?>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>ID Utilisateur</th><th>Nom</th><th>Email</th><th>Statut</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($analysis['samples']['users_without_accounts'] as $user): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($user['user_id']) ?></td>
+                                        <td><?= htmlspecialchars($user['full_name']) ?></td>
+                                        <td><?= htmlspecialchars($user['email']) ?></td>
+                                        <td><span class="badge bg-secondary"><?= htmlspecialchars($user['status']) ?></span></td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php else: ?>
+                        <p class="text-muted">Aucun utilisateur sans compte trouvé</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-user me-2"></i>Utilisateurs Sans Profils</h5>
+                    </div>
+                    <div class="card-body">
+                        <?php if (!empty($analysis['samples']['users_without_profiles'])): ?>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>ID Utilisateur</th><th>Nom</th><th>Email</th></tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($analysis['samples']['users_without_profiles'] as $user): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($user['user_id']) ?></td>
+                                        <td><?= htmlspecialchars($user['full_name']) ?></td>
+                                        <td><?= htmlspecialchars($user['email']) ?></td>
+                                    </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php else: ?>
+                        <p class="text-muted">Aucun utilisateur sans profil trouvé</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Applications Table Management -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-file-alt me-2"></i>Gestion de la Table des Demandes</h5>
+                        <button class="btn btn-outline-light btn-sm" onclick="toggleApplicationsTable()" id="toggleApplicationsBtn">
+                            <i class="fas fa-eye-slash me-1"></i>Masquer Table
+                        </button>
+                    </div>
+                    <div class="card-body" id="applicationsTableContainer">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="applicationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th style="width: 120px;">ID Demande</th>
+                                        <th>Type</th>
+                                        <th>Statut</th>
+                                        <th>Créé</th>
+                                        <th>Traité Par</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicationsTableBody">
+                                    <!-- Applications will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Auto-Create Missing Records -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-magic me-2"></i>Créer Automatiquement les Enregistrements Manquants</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Équilibrer les enregistrements d'utilisateurs incomplets en créant les comptes ou profils manquants:</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button class="btn btn-primary" onclick="createMissingAccounts()" <?= ($analysis['orphaned']['users_without_accounts'] ?? 0) == 0 ? 'disabled' : '' ?>>
+                                    <i class="fas fa-plus me-1"></i>Créer Comptes Manquants (<?= $analysis['orphaned']['users_without_accounts'] ?? 0 ?>)
+                                </button>
+                                <p class="small text-muted mt-1">Crée des comptes bancaires pour les utilisateurs qui n'en ont pas</p>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-info" onclick="createMissingProfiles()" <?= ($analysis['orphaned']['users_without_profiles'] ?? 0) == 0 ? 'disabled' : '' ?>>
+                                    <i class="fas fa-user-plus me-1"></i>Créer Profils Manquants (<?= $analysis['orphaned']['users_without_profiles'] ?? 0 ?>)
+                                </button>
+                                <p class="small text-muted mt-1">Crée des profils utilisateur pour ceux qui n'en ont pas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-4">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Analyse Terminée:</strong> Ce rapport montre l'état actuel de votre base de données. 
+            Examinez les résultats avant de procéder à toute opération de nettoyage.
+        </div>
+    </div>
+    
+    <!-- Application View Modal -->
+    <div class="modal fade" id="applicationViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Détails de la Demande</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="applicationViewBody">
+                    <!-- Application details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function createMissingAccounts() {
+            if (confirm('Créer des comptes bancaires pour tous les utilisateurs sans comptes? Cela générera des numéros de compte et des IBANs.')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'create_accounts'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Créé ${data.count} comptes bancaires avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function createMissingProfiles() {
+            if (confirm('Créer des profils utilisateur pour tous les utilisateurs sans profils? Cela créera des enregistrements de profil de base.')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'create_profiles'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Créé ${data.count} profils utilisateur avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function deleteUsersWithoutAccounts() {
+            if (confirm('Supprimer tous les utilisateurs qui n\'ont pas de comptes bancaires? Cela supprimera aussi leurs profils et données associées. Cette action ne peut pas être annulée!')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete_users_without_accounts'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Supprimé ${data.count} utilisateurs sans comptes avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function deleteOrphanedProfiles() {
+            if (confirm('Supprimer tous les profils utilisateur qui n\'ont pas d\'utilisateurs correspondants? Cette action ne peut pas être annulée!')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete_orphaned_profiles'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Supprimé ${data.count} profils orphelins avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function deleteOrphanedAccounts() {
+            if (confirm('Supprimer tous les comptes qui n\'ont pas d\'utilisateurs correspondants? Cette action ne peut pas être annulée!')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete_orphaned_accounts'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Supprimé ${data.count} comptes orphelins avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function deleteOrphanedDocuments() {
+            if (confirm('Supprimer tous les documents qui n\'ont pas d\'utilisateurs, profils ou comptes correspondants? Cette action ne peut pas être annulée!')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete_orphaned_documents'})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Supprimé ${data.count} documents orphelins avec succès!`);
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function toggleInvalidRecords() {
+            const recordsList = document.getElementById('invalidRecordsList');
+            const toggleBtn = document.getElementById('toggleInvalidBtn');
+            
+            if (recordsList.style.display === 'none') {
+                recordsList.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash me-1"></i>Masquer Enregistrements';
+            } else {
+                recordsList.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye me-1"></i>Afficher Enregistrements';
+            }
+        }
+        
+        function toggleDuplicateRecords() {
+            const recordsList = document.getElementById('duplicateRecordsList');
+            const toggleBtn = document.getElementById('toggleDuplicateBtn');
+            
+            if (recordsList.style.display === 'none') {
+                recordsList.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash me-1"></i>Masquer Enregistrements';
+            } else {
+                recordsList.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye me-1"></i>Afficher Enregistrements';
+            }
+        }
+        
+        function toggleOrphanedRecords() {
+            const recordsList = document.getElementById('orphanedRecordsList');
+            const toggleBtn = document.getElementById('toggleOrphanedBtn');
+            
+            if (recordsList.style.display === 'none') {
+                recordsList.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash me-1"></i>Masquer Enregistrements';
+            } else {
+                recordsList.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye me-1"></i>Afficher Enregistrements';
+            }
+        }
+        
+
+        
+        function createAccountForUser(userId) {
+            if (confirm('Créer un compte bancaire pour l\'utilisateur ' + userId + '?')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'create_single_account', user_id: userId})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Compte créé avec succès!');
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        function deleteUser(userId) {
+            if (confirm('Supprimer l\'utilisateur ' + userId + ' et toutes les données associées? Cette action ne peut pas être annulée!')) {
+                fetch('auto_create_records.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete_single_user', user_id: userId})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Utilisateur supprimé avec succès!');
+                        location.reload();
+                    } else {
+                        alert('Erreur: ' + data.error);
+                    }
+                });
+            }
+        }
+        
+        // Applications Table Management Functions
+        function loadApplications() {
+            fetch('../../backend/application_crud.php?action=list')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Applications data:', data);
+                    const tbody = document.getElementById('applicationsTableBody');
+                    tbody.innerHTML = '';
+                    
+                    if (Array.isArray(data) && data.length > 0) {
+                        data.forEach(app => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${app.id}</td>
+                                <td><span class="text-muted">${app.application_id || 'N/A'}</span></td>
+                                <td>${app.application_type}</td>
+                                <td><span class="badge bg-${app.status === 'approved' ? 'success' : app.status === 'rejected' ? 'danger' : 'warning'}">${app.status}</span></td>
+                                <td>${new Date(app.created_at).toLocaleDateString()}</td>
+                                <td><small class="text-muted">${app.processed_by ? 'Admin ID: ' + app.processed_by : 'N/A'}</small></td>
+                                <td>
+                                    <button class="btn btn-sm btn-info" onclick="viewApplication(${app.id})">Voir</button>
+                                    <button class="btn btn-sm btn-primary" onclick="editAppData(${app.id})">Modifier</button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteApplication(${app.id})">Supprimer</button>
+                                </td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    } else {
+                        tbody.innerHTML = '<tr><td colspan="7" class="text-center">Aucune demande trouvée</td></tr>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading applications:', error);
+                    document.getElementById('applicationsTableBody').innerHTML = '<tr><td colspan="7" class="text-center text-danger">Erreur lors du chargement des demandes</td></tr>';
+                });
+        }
+        
+        function toggleApplicationsTable() {
+            const container = document.getElementById('applicationsTableContainer');
+            const toggleBtn = document.getElementById('toggleApplicationsBtn');
+            
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-eye-slash me-1"></i>Masquer Table';
+            } else {
+                container.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-eye me-1"></i>Afficher Table';
+            }
+        }
+        
+        function viewApplication(id) {
+            fetch(`../../backend/application_crud.php?action=get&id=${id}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const app = data.application;
+                        let formData = {};
+                        try {
+                            formData = JSON.parse(app.form_data || '{}');
+                        } catch (e) {
+                            formData = {};
+                        }
+                        
+                        let html = `
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Informations de Base</h6>
+                                    <p><strong>ID:</strong> ${app.id}</p>
+                                    <p><strong>ID Demande:</strong> ${app.application_id || 'N/A'}</p>
+                                    <p><strong>Type:</strong> ${app.application_type}</p>
+                                    <p><strong>Statut:</strong> <span class="badge bg-${app.status === 'approved' ? 'success' : app.status === 'rejected' ? 'danger' : 'warning'}">${app.status}</span></p>
+                                    <p><strong>Créé:</strong> ${new Date(app.created_at).toLocaleString()}</p>
+                                    <p><strong>Traité Par:</strong> ${app.processed_by ? 'Admin ID: ' + app.processed_by : 'N/A'}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Données du Formulaire</h6>
+                        `;
+                        
+                        for (const [key, value] of Object.entries(formData)) {
+                            if (key !== 'uploaded_files' && value) {
+                                html += `<p><strong>${key.replace(/_/g, ' ')}:</strong> ${value}</p>`;
+                            }
+                        }
+                        
+                        html += `</div></div>`;
+                        
+                        document.getElementById('applicationViewBody').innerHTML = html;
+                        new bootstrap.Modal(document.getElementById('applicationViewModal')).show();
+                    } else {
+                        alert('Erreur lors du chargement des détails de la demande');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Erreur lors du chargement des détails de la demande');
+                });
+        }
+        
+        function editAppData(id) {
+            const modalHtml = `
+                <div class="modal fade" id="editStatusModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Modifier le Statut de la Demande</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <label class="form-label">Statut:</label>
+                                <select class="form-select" id="statusSelect">
+                                    <option value="pending">En Attente</option>
+                                    <option value="approved">Approuvé</option>
+                                    <option value="rejected">Rejeté</option>
+                                </select>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                                <button type="button" class="btn btn-primary" onclick="saveStatus(${id})">Sauvegarder</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            new bootstrap.Modal(document.getElementById('editStatusModal')).show();
+            
+            document.getElementById('editStatusModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+        
+        function saveStatus(id) {
+            const newStatus = document.getElementById('statusSelect').value;
+            updateAppField(id, 'status', newStatus);
+            bootstrap.Modal.getInstance(document.getElementById('editStatusModal')).hide();
+        }
+        
+        function updateAppField(id, field, value) {
+            fetch('../../backend/application_crud.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({action: 'update', id: id, field: field, value: value})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Statut mis à jour avec succès');
+                    loadApplications();
+                } else {
+                    alert('Erreur lors de la mise à jour: ' + (data.error || 'Erreur inconnue'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Erreur lors de la mise à jour');
+            });
+        }
+        
+        function deleteApplication(id) {
+            if (confirm('Supprimer cette demande? Cette action ne peut pas être annulée!')) {
+                fetch('../../backend/application_crud.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete', id: id})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Demande supprimée avec succès');
+                        loadApplications();
+                    } else {
+                        alert('Erreur: ' + (data.error || 'Erreur inconnue'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Erreur lors de la suppression de la demande');
+                });
+            }
+        }
+        
+        // Load applications when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadApplications();
+        });
+    </script>
+</body>
+</html>

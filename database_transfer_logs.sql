@@ -1,0 +1,31 @@
+-- Create transfer_logs table for detailed transfer tracking
+CREATE TABLE IF NOT EXISTS transfer_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    transfer_token VARCHAR(20) UNIQUE NOT NULL,
+    transaction_id VARCHAR(50) NOT NULL,
+    user_id VARCHAR(50) NOT NULL,
+    transfer_type VARCHAR(20) NOT NULL,
+    from_account VARCHAR(50) NOT NULL,
+    beneficiary_name VARCHAR(100) NOT NULL,
+    beneficiary_iban VARCHAR(50) NOT NULL,
+    bank_name VARCHAR(100),
+    bic_code VARCHAR(20),
+    amount DECIMAL(15,2) NOT NULL,
+    fee DECIMAL(10,2) DEFAULT 0,
+    reference VARCHAR(200),
+    priority VARCHAR(20) DEFAULT 'standard',
+    purpose_code VARCHAR(10),
+    execution_date DATE,
+    status VARCHAR(20) DEFAULT 'pending',
+    admin_notes TEXT,
+    processed_by VARCHAR(50),
+    processed_at TIMESTAMP NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    
+    INDEX idx_transfer_token (transfer_token),
+    INDEX idx_transaction_id (transaction_id),
+    INDEX idx_user_id (user_id),
+    INDEX idx_status (status),
+    INDEX idx_created_at (created_at)
+);
