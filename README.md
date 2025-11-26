@@ -71,7 +71,7 @@ A comprehensive, secure online banking platform supporting multiple account type
 ## 🏗 Project Structure
 
 ```
-EurosBnks/
+SecureBank-Pro/
 ├── assets/                 # Static assets (images, fonts)
 ├── backend/                # Core PHP backend logic
 │   ├── api/               # API endpoints
