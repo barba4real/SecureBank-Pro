@@ -7,9 +7,9 @@ header('Access-Control-Allow-Headers: Content-Type');
 
 // Simple database connection
 $servername = 'localhost';
-$username = 'root';
-$password = '';
-$dbname = 'u835987194_db';
+$username = 'dave_eurosbnksuser';
+$password = 'EurosBnksVPS2026';
+$dbname = 'dave_eurosbnks';
 
 $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {

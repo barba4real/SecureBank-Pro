@@ -132,7 +132,8 @@ if ($_POST) {
                             
                             // Register new active session
                             $stmt = $conn->prepare("INSERT INTO active_sessions (user_id, username, session_id, ip_address) VALUES (?, ?, ?, ?)");
-                            $stmt->bind_param('isss', $row['id'], $row['username'], session_id(), $ip);
+                            $session_id = session_id();
+                            $stmt->bind_param('isss', $row['id'], $row['username'], $session_id, $ip);
                             $stmt->execute();
                             
                             // Update last login
